@@ -7,10 +7,10 @@
 - [ ] Open and run project in Godot editor to verify import and runtime
 
 ## Milestone 1 — Player and test environment
-- [ ] Implement Sono movement and collision
-- [ ] Add a small test plantation
-- [ ] Add camera follow and mobile touch controls
-- [ ] Import first production character sprite
+- [x] Implement Sono movement and collision (initial prototype)
+- [x] Add a small test plantation (placeholder pixel map)
+- [x] Add camera follow and mobile touch controls (initial prototype)
+- [ ] Import first production character sprite (procedural placeholder currently used)
 
 ## Milestone 2 — Rubber tree interaction
 - [ ] Create reusable rubber tree scene
