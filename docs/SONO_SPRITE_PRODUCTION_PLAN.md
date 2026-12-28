@@ -1,0 +1,38 @@
+# Sono Sprite Production Plan
+
+## Review decision
+The user broadly approved the current Sono appearance: chubby silhouette, thick beard, blue work shirt, dark cap, and farmer identity. The visual reference remains the source of truth.
+
+## Scope for the first playable sprite release
+- Work outfit only for the first integration.
+- Four directions: front, back, left, right.
+- Idle: 2 frames per direction.
+- Walk: 4 frames per direction.
+- PNG with true alpha transparency.
+- Pixel-art nearest-neighbor filtering.
+- Consistent feet baseline and character scale across every frame.
+- Recommended logical cell: 48x48 px only if the cleaned character fits without clipping; otherwise choose a larger fixed cell (e.g. 64x64) and document it. Never resize frames independently.
+
+## Asset validation checklist
+1. Verify the source image has actual alpha transparency, not a checkerboard or black background.
+2. Crop each frame to its intended cell; do not split based only on approximate visual spacing.
+3. Remove stray pixels and panel/text artifacts.
+4. Ensure all frames share the same canvas dimensions and feet anchor.
+5. Check front/back/left/right silhouettes and facing direction.
+6. Ensure walk frames form a coherent cycle and do not simply duplicate a static pose.
+7. Preview at native scale and 3x nearest-neighbor scale.
+8. Import into Godot and test movement in all four directions on Android before replacing procedural fallback.
+
+## Godot integration plan
+- Keep the existing `CharacterBody2D` movement/controller logic.
+- Add `AnimatedSprite2D` as a child, driven by `SpriteFrames`.
+- Suggested animation names: `idle_down`, `idle_up`, `idle_left`, `idle_right`, `walk_down`, `walk_up`, `walk_left`, `walk_right`.
+- Set `texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST`.
+- Set animation speed around 6–8 FPS initially; tune after Android testing.
+- Use `velocity` and the facing vector to choose animation; preserve the last facing direction when idle.
+- Retain procedural drawing as a fallback until all eight animations are verified.
+
+## Current status
+The generated sheets are concept/reference images, not clean sprite atlases. They contain presentation panels, text, and inconsistent per-frame spacing. The eight previously extracted 96x96 candidates are preliminary crops only. They must not be treated as a finished four-frame walk cycle.
+
+The current GitHub integration in this workflow supports text-file operations but not binary PNG uploads. Therefore no PNG asset is committed yet, and the existing procedural renderer remains active. Do not add texture preload paths or claim sprite integration until the actual PNG files exist in the repository.
