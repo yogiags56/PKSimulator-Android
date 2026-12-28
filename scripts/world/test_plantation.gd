@@ -29,32 +29,80 @@ func _ready() -> void:
     queue_redraw()
 
 func _draw() -> void:
-    for y in range(0, int(WORLD_SIZE.y), 32):
-        for x in range(0, int(WORLD_SIZE.x), 32):
-            var tint: Color = GRASS_A if ((x / 32 + y / 32) % 2 == 0) else GRASS_B
-            draw_rect(Rect2(x, y, 31, 31), tint)
+    _draw_grass_ground()
+    _draw_dirt_paths()
+    _draw_ground_details()
 
     if WeatherManager.is_raining():
         draw_rect(Rect2(0, 0, WORLD_SIZE.x, WORLD_SIZE.y), Color(0.12, 0.16, 0.24, 0.18))
     elif WeatherManager.current_weather == "cloudy":
         draw_rect(Rect2(0, 0, WORLD_SIZE.x, WORLD_SIZE.y), Color(0.18, 0.19, 0.20, 0.10))
 
-    # Main dirt path and a small clearing near Sono's starting point.
-    draw_rect(Rect2(0, 770, WORLD_SIZE.x, 150), PATH)
-    draw_rect(Rect2(690, 400, 220, 370), PATH)
-    # Village clearing on the eastern edge, connected by a dirt road.
-    draw_rect(Rect2(1450, 250, 150, 420), PATH)
-    draw_rect(Rect2(1320, 250, 280, 210), Color("#7d9a52"))
-    draw_rect(Rect2(1370, 285, 110, 75), Color("#9a6844"))
-    draw_rect(Rect2(1358, 270, 134, 22), Color("#4c3223"))
-    draw_rect(Rect2(1410, 322, 24, 38), Color("#35251d"))
-    draw_string(ThemeDB.fallback_font, Vector2(1370, 258), "WARUNG DESA", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#fff0c9"))
+func _draw_grass_ground() -> void:
+    draw_rect(Rect2(Vector2.ZERO, WORLD_SIZE), Color("#527b43"))
+    # Broad, irregular patches replace the old checkerboard pattern.
+    for row in range(34):
+        for column in range(54):
+            var seed_value := float(row * 73 + column * 137)
+            var px := float(column * 31) + fposmod(sin(seed_value * 0.73) * 17.0, 19.0)
+            var py := float(row * 29) + fposmod(cos(seed_value * 0.41) * 13.0, 15.0)
+            var shade := fposmod(abs(sin(seed_value * 0.19)) * 10.0, 1.0)
+            var patch_color := Color("#5b8748").lerp(Color("#6b9652"), shade)
+            draw_rect(Rect2(px, py, 17.0, 9.0), patch_color)
+            if int(seed_value) % 4 == 0:
+                draw_rect(Rect2(px + 4.0, py + 10.0, 3.0, 3.0), Color("#83a95a"))
 
-    # Simple wooden shed at the edge of the clearing.
+func _draw_dirt_paths() -> void:
+    # Main east-west village lane and the north-south connection.
+    draw_rect(Rect2(0, 770, WORLD_SIZE.x, 150), Color("#a98252"))
+    draw_rect(Rect2(0, 778, WORLD_SIZE.x, 5), Color("#c29a63"))
+    draw_rect(Rect2(690, 400, 220, 370), Color("#a98252"))
+    draw_rect(Rect2(698, 410, 6, 350), Color("#c29a63"))
+    # Eastern village access and clearing.
+    draw_rect(Rect2(1450, 250, 150, 520), Color("#a98252"))
+    draw_rect(Rect2(1320, 250, 280, 210), Color("#71934e"))
+    # Soft, broken grass edges keep the road from looking like a flat UI panel.
+    for index in range(38):
+        var x := float(index * 43)
+        var offset := fposmod(abs(sin(float(index) * 2.7)) * 22.0, 20.0)
+        draw_rect(Rect2(x, 756.0 + offset, 19.0, 8.0), Color("#527b43"))
+        draw_rect(Rect2(x + 17.0, 920.0 - offset, 22.0, 7.0), Color("#527b43"))
+    for index in range(9):
+        var y := 420.0 + float(index * 39)
+        var offset := fposmod(abs(cos(float(index) * 2.1)) * 16.0, 15.0)
+        draw_rect(Rect2(674.0 + offset, y, 12.0, 18.0), Color("#527b43"))
+        draw_rect(Rect2(914.0 - offset, y + 12.0, 12.0, 16.0), Color("#527b43"))
+
+    # Small packed-earth marks on the road.
+    for index in range(28):
+        var px := fposmod(float(index * 97), WORLD_SIZE.x)
+        var py := 790.0 + fposmod(float(index * 31), 112.0)
+        draw_rect(Rect2(px, py, 5.0, 3.0), Color("#c49b68", 0.55))
+
+func _draw_ground_details() -> void:
+    # Sparse grass tufts and tiny flowers add texture without obscuring movement.
+    for index in range(64):
+        var px := fposmod(float(index * 113 + 41), WORLD_SIZE.x - 8.0)
+        var py := fposmod(float(index * 67 + 23), WORLD_SIZE.y - 8.0)
+        if py > 760.0 and py < 930.0:
+            continue
+        if px > 680.0 and px < 920.0 and py > 390.0 and py < 770.0:
+            continue
+        draw_rect(Rect2(px, py, 3.0, 7.0), Color("#315f36"))
+        draw_rect(Rect2(px + 3.0, py + 2.0, 3.0, 5.0), Color("#79a953"))
+        if index % 7 == 0:
+            draw_rect(Rect2(px + 7.0, py + 1.0, 3.0, 3.0), Color("#e7c77a"))
+
+    # A small wooden shed remains as a temporary structure until production art lands.
     draw_rect(Rect2(735, 485, 130, 90), Color("#704a2d"))
     draw_rect(Rect2(720, 470, 160, 24), Color("#4c3223"))
     draw_rect(Rect2(785, 525, 30, 50), Color("#35251d"))
     draw_string(ThemeDB.fallback_font, Vector2(735, 458), "GUDANG KEBUN", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color("#fff0c9"))
+    # Warung clearing marker; the actual interactive warung scene is spawned separately.
+    draw_rect(Rect2(1370, 285, 110, 75), Color("#9a6844"))
+    draw_rect(Rect2(1358, 270, 134, 22), Color("#4c3223"))
+    draw_rect(Rect2(1410, 322, 24, 38), Color("#35251d"))
+    draw_string(ThemeDB.fallback_font, Vector2(1370, 258), "WARUNG DESA", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#fff0c9"))
 
 func _spawn_rubber_trees() -> void:
     var tree_positions: Array[Vector2] = [
