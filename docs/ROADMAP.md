@@ -10,18 +10,23 @@
 - [x] Implement Sono movement and collision (initial prototype)
 - [x] Add a small test plantation (placeholder pixel map)
 - [x] Add camera follow and mobile touch controls (initial prototype)
-- [ ] Import first production character sprite (procedural placeholder currently used)
+- [ ] Replace procedural placeholder with production Sono sprite and directional animations
+- [ ] Verify movement and touch controls in Godot Editor and Android export
 
 ## Milestone 2 — Rubber tree interaction
-- [ ] Create reusable rubber tree scene
-- [ ] Add per-tree state machine
-- [ ] Add interaction detection and context panel
-- [ ] Implement tapping minigame
+- [x] Create reusable rubber tree scene
+- [x] Add independent per-tree state machine
+- [x] Add tree selection and context panel
+- [x] Add basic tap and harvest actions
+- [ ] Add tapping-line accuracy minigame
+- [ ] Add harvest transfer into inventory
+- [ ] Validate touch picking and UI layout on Android
 
 ## Milestone 3 — Latex and inventory
-- [ ] Implement in-game clock and accumulation
-- [ ] Implement harvest interaction
-- [ ] Add inventory, item stacks, weight, and capacity
+- [ ] Implement a centralized in-game clock and offline/save-aware accumulation
+- [ ] Implement harvest inventory transfer
+- [ ] Add item stacks, weight, and capacity
+- [ ] Add storage and overflow handling
 
 ## Milestone 4 — Economy
 - [ ] Add collector NPC and sale UI
