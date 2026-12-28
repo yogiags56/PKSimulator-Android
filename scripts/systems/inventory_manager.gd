@@ -1,0 +1,87 @@
+extends Node
+
+## Lightweight inventory singleton. Weight is measured in kilograms.
+
+signal inventory_changed
+signal capacity_changed
+
+@export var backpack_capacity_kg: float = 30.0
+@export var storage_capacity_kg: float = 500.0
+
+var backpack: Array[Dictionary] = []
+var storage: Array[Dictionary] = []
+
+func _ready() -> void:
+    _ensure_latex_stack(backpack)
+
+func get_weight(items: Array[Dictionary]) -> float:
+    var total := 0.0
+    for item in items:
+        total += float(item.get("weight", 0.0)) * int(item.get("quantity", 0))
+    return snappedf(total, 0.01)
+
+func get_backpack_weight() -> float:
+    return get_weight(backpack)
+
+func get_storage_weight() -> float:
+    return get_weight(storage)
+
+func add_latex(amount_kg: float, quality: String = "B") -> float:
+    if amount_kg <= 0.0:
+        return 0.0
+    var available := maxf(0.0, backpack_capacity_kg - get_backpack_weight())
+    var accepted := minf(amount_kg, available)
+    if accepted <= 0.0:
+        return 0.0
+    _add_to_stack(backpack, "fresh_latex_" + quality.to_lower(), "Lateks segar (" + quality + ")", accepted, 1.0, quality)
+    inventory_changed.emit()
+    return snappedf(accepted, 0.01)
+
+func transfer_to_storage(item_id: String, quantity_kg: float) -> float:
+    return _transfer(backpack, storage, item_id, quantity_kg, storage_capacity_kg)
+
+func transfer_to_backpack(item_id: String, quantity_kg: float) -> float:
+    return _transfer(storage, backpack, item_id, quantity_kg, backpack_capacity_kg)
+
+func _transfer(source: Array[Dictionary], destination: Array[Dictionary], item_id: String, requested: float, capacity: float) -> float:
+    if requested <= 0.0:
+        return 0.0
+    var source_index := _find_item(source, item_id)
+    if source_index == -1:
+        return 0.0
+    var source_item: Dictionary = source[source_index]
+    var available := float(source_item.get("quantity", 0.0))
+    var free_capacity := maxf(0.0, capacity - get_weight(destination))
+    var moved := minf(requested, minf(available, free_capacity))
+    if moved <= 0.0:
+        return 0.0
+    source_item["quantity"] = snappedf(available - moved, 0.01)
+    if float(source_item["quantity"]) <= 0.001:
+        source.remove_at(source_index)
+    _add_to_stack(destination, item_id, str(source_item.get("name", "Lateks segar")), moved, float(source_item.get("weight", 1.0)), str(source_item.get("quality", "B")))
+    inventory_changed.emit()
+    return snappedf(moved, 0.01)
+
+func get_items_summary(items: Array[Dictionary]) -> String:
+    if items.is_empty():
+        return "Kosong"
+    var lines: PackedStringArray = []
+    for item in items:
+        lines.append("%s: %.2f kg" % [str(item.get("name", "Barang")), float(item.get("quantity", 0.0))])
+    return "\n".join(lines)
+
+func _ensure_latex_stack(items: Array[Dictionary]) -> void:
+    pass
+
+func _find_item(items: Array[Dictionary], item_id: String) -> int:
+    for i in range(items.size()):
+        if str(items[i].get("id", "")) == item_id:
+            return i
+    return -1
+
+func _add_to_stack(items: Array[Dictionary], item_id: String, item_name: String, quantity: float, weight: float, quality: String) -> void:
+    var index := _find_item(items, item_id)
+    if index == -1:
+        items.append({"id": item_id, "name": item_name, "quantity": snappedf(quantity, 0.01), "weight": weight, "quality": quality})
+    else:
+        items[index]["quantity"] = snappedf(float(items[index]["quantity"]) + quantity, 0.01)
