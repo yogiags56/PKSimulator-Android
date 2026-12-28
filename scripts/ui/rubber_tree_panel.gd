@@ -2,7 +2,7 @@ extends CanvasLayer
 
 ## Context panel for the currently selected rubber tree.
 
-var selected_tree: Area2D
+var selected_tree: RubberTree
 var title_label: Label
 var status_label: Label
 var progress_label: Label
@@ -19,7 +19,7 @@ func _process(_delta: float) -> void:
     if is_instance_valid(selected_tree):
         _refresh_panel()
 
-func show_tree(tree: Area2D) -> void:
+func show_tree(tree: RubberTree) -> void:
     selected_tree = tree
     visible = true
     _refresh_panel()
