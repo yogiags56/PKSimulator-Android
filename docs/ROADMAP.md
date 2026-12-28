@@ -24,6 +24,16 @@
 - [ ] Replace procedural outfit drawings with production transparent sprite frames
 - [ ] Add dedicated home activities and sleep animation
 
+## Home shower and manual wardrobe
+- [x] Remove automatic outfit switching based on distance from home
+- [x] Add interactive shower point at Sono's home
+- [x] Require bathing before selecting a different outfit
+- [x] Add manual wardrobe choices: singlet, shirtless, and work clothes
+- [x] Clear the bath-ready state after changing into work clothes
+- [x] Preserve the selected outfit after waking up
+- [ ] Add a clear shower / wardrobe status indicator and validate interaction distances
+- [ ] Test the complete before-work and after-work routine in Godot on Android
+
 ## Milestone 1 — Player and test environment
 - [x] Implement Sono movement and collision (initial prototype)
 - [x] Add a small test plantation (placeholder pixel map)
