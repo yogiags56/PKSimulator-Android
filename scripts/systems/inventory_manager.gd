@@ -42,6 +42,24 @@ func add_latex(amount_kg: float, quality: String = "B") -> float:
     inventory_changed.emit()
     return snappedf(amount_kg, 0.01)
 
+func remove_latex(quality: String, quantity_kg: float) -> float:
+    var item_id := "fresh_latex_" + quality.to_lower()
+    var index := _find_item(backpack, item_id)
+    if index == -1 or quantity_kg <= 0.0:
+        return 0.0
+    var item: Dictionary = backpack[index]
+    var removed := minf(quantity_kg, float(item.get("quantity", 0.0)))
+    item["quantity"] = snappedf(float(item.get("quantity", 0.0)) - removed, 0.01)
+    if float(item["quantity"]) <= 0.001:
+        backpack.remove_at(index)
+    inventory_changed.emit()
+    return snappedf(removed, 0.01)
+
+func get_latex_quantity(quality: String, location: String = "backpack") -> float:
+    var items := backpack if location == "backpack" else storage
+    var index := _find_item(items, "fresh_latex_" + quality.to_lower())
+    return 0.0 if index == -1 else float(items[index].get("quantity", 0.0))
+
 func transfer_to_storage(item_id: String, quantity_kg: float) -> float:
     return _transfer(backpack, storage, item_id, quantity_kg, storage_capacity_kg)
 
