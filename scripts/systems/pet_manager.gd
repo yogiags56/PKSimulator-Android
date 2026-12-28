@@ -31,6 +31,16 @@ func feed_cat() -> bool:
     pet_message.emit("Kucing makan dengan lahap!")
     return true
 
+func buy_food() -> bool:
+    const FOOD_PRICE := 1500
+    if not EconomyManager.debit(FOOD_PRICE):
+        pet_message.emit("Uang Sono belum cukup untuk membeli makanan.")
+        return false
+    food_stock += 5
+    pet_stats_changed.emit(hunger, affection)
+    pet_message.emit("Makanan kucing bertambah 5 bungkus.")
+    return true
+
 func pet_cat() -> void:
     affection = mini(100, affection + 5)
     pet_stats_changed.emit(hunger, affection)
