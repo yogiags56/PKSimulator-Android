@@ -34,7 +34,7 @@
 - [ ] Add general store and purchases
 
 ## Milestone 5 — Progression
-- [ ] Add tools and upgrades
+- [x] Add tools and upgrades (initial prototype; persistence and balance testing pending)
 - [ ] Add tree care and plantation expansion
 - [ ] Add home storage and save/load
 
