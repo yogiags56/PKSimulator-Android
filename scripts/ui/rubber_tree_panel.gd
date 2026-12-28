@@ -9,10 +9,12 @@ var progress_label: Label
 var progress_bar: ProgressBar
 var action_button: Button
 var hint_label: Label
+var minigame: Control
 
 func _ready() -> void:
     add_to_group("rubber_tree_ui")
     _build_panel()
+    _build_minigame()
     hide_panel()
 
 func _process(_delta: float) -> void:
@@ -101,7 +103,8 @@ func _on_action_pressed() -> void:
     if not is_instance_valid(selected_tree):
         return
     if int(selected_tree.state) == 0:
-        selected_tree.begin_tapping()
+        minigame.start(selected_tree)
+        return
     elif int(selected_tree.state) == 2:
         var amount: float = selected_tree.harvest_latex()
         hint_label.text = "Panen berhasil: %.1f kg lateks. Inventaris akan dihubungkan pada milestone berikutnya." % amount
@@ -118,3 +121,17 @@ func _panel_style() -> StyleBoxFlat:
     style.content_margin_top = 12
     style.content_margin_bottom = 12
     return style
+
+func _build_minigame() -> void:
+    var minigame_script = load("res://scripts/ui/tapping_minigame.gd")
+    minigame = Control.new()
+    minigame.set_script(minigame_script)
+    add_child(minigame)
+    minigame.finished.connect(_on_minigame_finished)
+
+func _on_minigame_finished(success: bool, grade: String) -> void:
+    if success:
+        hint_label.text = "Penyadapan berhasil! Kualitas sayatan: " + grade
+    else:
+        hint_label.text = "Sayatan belum tepat. Pohon belum disadap."
+    _refresh_panel()
