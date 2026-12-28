@@ -64,12 +64,12 @@ func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> voi
     elif event is InputEventScreenTouch and event.pressed:
         selected.emit(self)
 
-func begin_tapping() -> bool:
+func begin_tapping(quality: String = "B") -> bool:
     if state != TreeState.READY_TO_TAP:
         return false
     state = TreeState.COLLECTING
     progress_game_minutes = 0.0
-    latex_quality = "B"
+    latex_quality = quality
     tree_changed.emit()
     queue_redraw()
     return true
