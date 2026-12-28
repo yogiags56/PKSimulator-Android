@@ -27,7 +27,7 @@ func _build_ui() -> void:
     balance_label = Label.new()
     column.add_child(balance_label)
     buy_rice_button = Button.new()
-    buy_rice_button.text = "Nasi bungkus — Rp 2.500 (+25 stamina)"
+    buy_rice_button.text = "Nasi bungkus — Rp 2.500 (dibawa pulang)"
     buy_rice_button.pressed.connect(_buy_rice)
     column.add_child(buy_rice_button)
     buy_tea_button = Button.new()
@@ -49,13 +49,14 @@ func open_shop() -> void:
 
 func _refresh(_value: Variant = null) -> void:
     balance_label.text = "Uang Sono: Rp %s" % _format_money(EconomyManager.balance)
-    buy_rice_button.disabled = EconomyManager.balance < 2500 or LifeManager.stamina >= LifeManager.max_stamina
+    buy_rice_button.disabled = EconomyManager.balance < 2500
     buy_tea_button.disabled = EconomyManager.balance < 1000 or LifeManager.stamina >= LifeManager.max_stamina
 
 func _buy_rice() -> void:
-    if EconomyManager.debit(2500):
-        LifeManager.set_stamina(LifeManager.stamina + 25.0)
-        status_label.text = "Sono makan nasi bungkus. Stamina bertambah 25."
+    if LifeManager.buy_meal():
+        status_label.text = "Nasi bungkus ditambahkan ke persediaan Sono."
+    else:
+        status_label.text = "Uang Sono belum cukup."
     _refresh()
 
 func _buy_tea() -> void:
