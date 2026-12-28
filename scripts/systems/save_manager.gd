@@ -12,7 +12,7 @@ func save_game() -> bool:
     var data := {
         "version": 1,
         "clock": {"day": GameClock.day, "minute_of_day": GameClock.minute_of_day},
-        "life": {"stamina": LifeManager.stamina},
+        "life": LifeManager.get_save_data(),
         "economy": {"balance": EconomyManager.balance, "market_day": EconomyManager.market_day},
         "inventory": {"backpack": InventoryManager.backpack, "storage": InventoryManager.storage},
         "upgrades": UpgradeManager.levels,
@@ -48,7 +48,7 @@ func load_game() -> bool:
     GameClock.day = maxi(1, int(clock.get("day", 1)))
     GameClock.minute_of_day = posmod(int(clock.get("minute_of_day", 360)), 1440)
     var life: Dictionary = data.get("life", {})
-    LifeManager.set_stamina(float(life.get("stamina", 100.0)))
+    LifeManager.load_save_data(life)
     var economy: Dictionary = data.get("economy", {})
     EconomyManager.balance = maxi(0, int(economy.get("balance", 25000)))
     EconomyManager.market_day = maxi(1, int(economy.get("market_day", GameClock.day)))
