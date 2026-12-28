@@ -184,11 +184,12 @@ func _on_bed_interacted() -> void:
         if panel != null:
             panel.open_for_player(player)
         return
+    var previous_outfit: int = player.get_outfit()
     player.set_outfit(3)
     await get_tree().create_timer(1.0).timeout
     LifeManager.rest_at_home()
     if is_instance_valid(player):
-        player.set_outfit(1)
+        player.set_outfit(previous_outfit)
 
 func _spawn_home_shower() -> void:
     var shower: Area2D = HOME_SHOWER_SCENE.instantiate()
