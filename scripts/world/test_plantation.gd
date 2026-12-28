@@ -15,6 +15,7 @@ const FARM_SHOPKEEPER_SCENE := preload("res://scenes/interactables/farm_shopkeep
 const SONO_HOME_SCENE := preload("res://scenes/world/sono_home.tscn")
 const PET_CAT_SCENE := preload("res://scenes/interactables/pet_cat.tscn")
 const VILLAGE_NPC_SCENE := preload("res://scenes/interactables/village_npc.tscn")
+const VILLAGE_WARUNG_SCENE := preload("res://scenes/interactables/village_warung.tscn")
 
 func _ready() -> void:
     _create_world_bounds()
@@ -24,6 +25,7 @@ func _ready() -> void:
     _spawn_home()
     _spawn_pet_cat()
     _spawn_village_npc()
+    _spawn_village_warung()
     queue_redraw()
 
 func _draw() -> void:
@@ -145,3 +147,14 @@ func _on_village_npc_interacted(npc_name: String, lines: Array[String]) -> void:
     var panel := get_tree().get_first_node_in_group("village_dialogue_ui")
     if panel != null:
         panel.open_dialogue(npc_name, lines)
+
+func _spawn_village_warung() -> void:
+    var warung: Area2D = VILLAGE_WARUNG_SCENE.instantiate()
+    warung.position = Vector2(1425, 315)
+    warung.interacted.connect(_on_village_warung_interacted)
+    add_child(warung)
+
+func _on_village_warung_interacted() -> void:
+    var panel := get_tree().get_first_node_in_group("village_warung_ui")
+    if panel != null:
+        panel.open_shop()
