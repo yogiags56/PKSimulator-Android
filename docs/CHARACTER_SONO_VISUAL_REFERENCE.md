@@ -64,3 +64,12 @@ A new visual atlas concept has been generated to guide the production sprite wor
 - Facial expression references.
 
 Important: the generated atlas is an illustrated reference sheet with labels and grouped panels. It is NOT yet a clean, transparent, uniform-grid sprite sheet and has NOT been imported into Godot. Production extraction/redrawing must create individual frame images with exact dimensions, transparent backgrounds, consistent pivots, and verified directional alignment before integration.
+
+## User review — 8-frame work outfit draft
+The user confirmed that the extracted Sono appearance is broadly acceptable. The review set contains eight 96×96 PNG frame candidates:
+- Idle: front, left, back, right.
+- Walk: front, left, back, right.
+
+These are review/extraction candidates derived from the generated image, not hand-cleaned production pixel art. Before enabling them in the game, inspect and correct cell edges, transparent pixels, consistent foot anchors, scale, and directional consistency. The full walk cycle still needs additional distinct frames; one pose per direction is only a minimal motion preview, not a smooth four-frame walk cycle.
+
+Current repository limitation: the GitHub file actions available in this workflow support UTF-8 text files, not binary PNG uploads. Therefore the PNG candidates have not been committed to the repository, and the existing procedural player renderer remains active. Do not reference missing texture paths or switch off the fallback renderer until the PNG assets are actually present.
