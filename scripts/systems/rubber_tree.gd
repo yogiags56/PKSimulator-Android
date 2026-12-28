@@ -1,3 +1,4 @@
+class_name RubberTree
 extends Area2D
 
 signal selected(tree: Area2D)
