@@ -77,7 +77,13 @@ func begin_tapping(quality: String = "B") -> bool:
 func harvest_latex() -> float:
     if state != TreeState.READY_TO_HARVEST:
         return 0.0
-    var result := latex_yield_kg * (1.0 + float(tree_level - 1) * 0.10)
+    var quality_bonus := 1.0
+    match latex_quality:
+        "S": quality_bonus = 1.20
+        "A": quality_bonus = 1.10
+        "B": quality_bonus = 1.00
+        "C": quality_bonus = 0.90
+    var result := latex_yield_kg * (1.0 + float(tree_level - 1) * 0.10) * quality_bonus
     state = TreeState.RECOVERING
     progress_game_minutes = 0.0
     tree_changed.emit()
