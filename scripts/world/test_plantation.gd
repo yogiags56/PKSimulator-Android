@@ -180,11 +180,17 @@ func _spawn_home() -> void:
 
 func _on_bed_interacted() -> void:
     var player := get_tree().get_first_node_in_group("player")
-    if player == null:
+    if player == null or not player.has_method("set_outfit"):
         return
     if player.global_position.distance_to(Vector2(800, 850)) > 150.0:
         return
+    # Briefly switch to the cap-free sleep outfit before advancing to morning.
+    player.set_outfit(3)
+    await get_tree().create_timer(1.0).timeout
     LifeManager.rest_at_home()
+    # Sono wakes up at home in his casual singlet outfit.
+    if is_instance_valid(player):
+        player.set_outfit(1)
 
 func _spawn_pet_cat() -> void:
     var cat: Area2D = PET_CAT_SCENE.instantiate()
