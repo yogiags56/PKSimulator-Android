@@ -9,7 +9,7 @@ var stamina: float = 100.0
 var _drain_accumulator := 0.0
 
 func _process(delta: float) -> void:
-    var player := get_tree().get_first_node_in_group("player")
+    var player := get_tree().get_first_node_in_group("player") as CharacterBody2D
     if player != null and player.velocity.length_squared() > 1.0:
         _drain_accumulator += delta * movement_drain_per_second
         if _drain_accumulator >= 1.0:
