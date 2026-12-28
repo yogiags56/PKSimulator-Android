@@ -1,7 +1,7 @@
 class_name RubberTree
 extends Area2D
 
-signal selected(tree: Area2D)
+signal selected(tree: RubberTree)
 signal tree_changed
 
 enum TreeState { READY_TO_TAP, COLLECTING, READY_TO_HARVEST, RECOVERING }
