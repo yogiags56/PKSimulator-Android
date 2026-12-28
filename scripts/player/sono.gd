@@ -53,19 +53,6 @@ func get_outfit() -> Outfit:
 func take_shower() -> void:
     has_bathed = true
 
-func choose_next_outfit() -> bool:
-    if not has_bathed:
-        return false
-    match outfit:
-        Outfit.WORK:
-            outfit = Outfit.HOME_SINGLET
-        Outfit.HOME_SINGLET:
-            outfit = Outfit.HOME_SHIRTLESS
-        Outfit.HOME_SHIRTLESS, Outfit.SLEEP:
-            outfit = Outfit.WORK
-            has_bathed = false
-    queue_redraw()
-    return true
 
 func _draw() -> void:
     var moving := velocity.length_squared() > 1.0
