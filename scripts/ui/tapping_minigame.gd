@@ -12,7 +12,8 @@ var result_success := false
 
 const GUIDE_START := Vector2(0.38, 0.43)
 const GUIDE_END := Vector2(0.62, 0.59)
-const TOLERANCE := 34.0
+const BASE_TOLERANCE := 34.0
+var tolerance := BASE_TOLERANCE
 
 func _ready() -> void:
     set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -21,6 +22,7 @@ func _ready() -> void:
 
 func start(tree: RubberTree) -> void:
     target_tree = tree
+    tolerance = BASE_TOLERANCE + UpgradeManager.get_tapping_tolerance_bonus()
     points.clear()
     drawing = false
     message = "Geser dari titik awal ke titik akhir"
@@ -120,7 +122,7 @@ func _calculate_accuracy() -> float:
     for point in points:
         var nearest := Geometry2D.get_closest_point_to_segment(point, a, b)
         var distance := point.distance_to(nearest)
-        total += clampf(1.0 - distance / TOLERANCE, 0.0, 1.0)
+        total += clampf(1.0 - distance / tolerance, 0.0, 1.0)
     var coverage := points[0].distance_to(a) < 70.0 and points[-1].distance_to(b) < 70.0
     if not coverage:
         return 0.0
