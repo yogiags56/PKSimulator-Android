@@ -11,6 +11,7 @@ enum Outfit { WORK, HOME_SINGLET, HOME_SHIRTLESS, SLEEP }
 var facing: Vector2 = Vector2.DOWN
 var outfit: Outfit = Outfit.WORK
 var _walk_clock: float = 0.0
+var has_bathed: bool = false
 
 const SKIN := Color("#d99a70")
 const SKIN_LIGHT := Color("#e9ad83")
@@ -48,6 +49,23 @@ func set_outfit(next_outfit: Outfit) -> void:
 
 func get_outfit() -> Outfit:
     return outfit
+
+func take_shower() -> void:
+    has_bathed = true
+
+func choose_next_outfit() -> bool:
+    if not has_bathed:
+        return false
+    match outfit:
+        Outfit.WORK:
+            outfit = Outfit.HOME_SINGLET
+        Outfit.HOME_SINGLET:
+            outfit = Outfit.HOME_SHIRTLESS
+        Outfit.HOME_SHIRTLESS, Outfit.SLEEP:
+            outfit = Outfit.WORK
+            has_bathed = false
+    queue_redraw()
+    return true
 
 func _draw() -> void:
     var moving := velocity.length_squared() > 1.0
