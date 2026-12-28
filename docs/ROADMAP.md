@@ -36,7 +36,9 @@
 ## Milestone 5 — Progression
 - [x] Add tools and upgrades (initial prototype; persistence and balance testing pending)
 - [ ] Add tree care and plantation expansion
-- [ ] Add home storage and save/load
+- [x] Add initial home and bed interaction
+- [x] Add JSON save/load for core player progress (prototype; validation pending)
+- [ ] Add dedicated home storage and save migration
 
 ## Milestone 6 — Life simulation
 - [ ] Add home activities and food
