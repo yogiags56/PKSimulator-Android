@@ -79,20 +79,20 @@ func _refresh_panel() -> void:
     status_label.text = "Status: " + selected_tree.get_state_label()
     progress_bar.value = selected_tree.get_progress_ratio() * 100.0
     progress_label.text = "Progres: " + selected_tree.get_progress_text()
-    match selected_tree.state:
-        selected_tree.TreeState.READY_TO_TAP:
+    match int(selected_tree.state):
+        0:
             action_button.text = "🔪 SADAP POHON"
             action_button.disabled = false
             hint_label.text = "Mulai penyadapan. Getah akan terkumpul mengikuti waktu permainan."
-        selected_tree.TreeState.COLLECTING:
+        1:
             action_button.text = "SEDANG MENGUMPULKAN"
             action_button.disabled = true
             hint_label.text = "Sono bisa mengerjakan pohon lain sambil menunggu."
-        selected_tree.TreeState.READY_TO_HARVEST:
+        2:
             action_button.text = "🪣 PANEN GETAH"
             action_button.disabled = false
             hint_label.text = "Getah sudah siap dikumpulkan."
-        selected_tree.TreeState.RECOVERING:
+        3:
             action_button.text = "POHON PEMULIHAN"
             action_button.disabled = true
             hint_label.text = "Pohon perlu waktu untuk pulih sebelum disadap kembali."
@@ -100,9 +100,9 @@ func _refresh_panel() -> void:
 func _on_action_pressed() -> void:
     if not is_instance_valid(selected_tree):
         return
-    if selected_tree.state == selected_tree.TreeState.READY_TO_TAP:
+    if int(selected_tree.state) == 0:
         selected_tree.begin_tapping()
-    elif selected_tree.state == selected_tree.TreeState.READY_TO_HARVEST:
+    elif int(selected_tree.state) == 2:
         var amount: float = selected_tree.harvest_latex()
         hint_label.text = "Panen berhasil: %.1f kg lateks. Inventaris akan dihubungkan pada milestone berikutnya." % amount
     _refresh_panel()
