@@ -119,7 +119,7 @@ func get_save_data() -> Dictionary:
     return {"state": int(state), "progress": progress_game_minutes, "quality": latex_quality, "level": tree_level}
 
 func load_save_data(data: Dictionary) -> void:
-    state = clampi(int(data.get("state", 0)), 0, 3) as TreeState
+    state = clampi(int(data.get("state", 0)), 0, 3)
     progress_game_minutes = clampf(float(data.get("progress", 0.0)), 0.0, collection_game_minutes if state == TreeState.COLLECTING else recovery_game_minutes)
     latex_quality = str(data.get("quality", "B"))
     tree_level = maxi(1, int(data.get("level", tree_level)))
