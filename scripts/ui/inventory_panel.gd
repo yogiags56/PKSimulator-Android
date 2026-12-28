@@ -1,4 +1,4 @@
-extends CanvasLayer
+extends Control
 
 var panel: PanelContainer
 var backpack_label: Label
@@ -10,6 +10,8 @@ var to_storage_button: Button
 var to_bag_button: Button
 
 func _ready() -> void:
+    set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    mouse_filter = Control.MOUSE_FILTER_STOP
     _build_ui()
     InventoryManager.inventory_changed.connect(_refresh)
     hide()
