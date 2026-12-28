@@ -1,24 +1,33 @@
 extends CharacterBody2D
 
-## Sono: mobile-first top-down player controller with a temporary procedural sprite.
+## Sono player controller. Procedural placeholder art supports outfit-state testing
+## until the approved production sprite atlas is imported.
+
+enum Outfit { WORK, HOME_SINGLET, HOME_SHIRTLESS, SLEEP }
 
 @export var move_speed: float = 150.0
+@export var starting_outfit: Outfit = Outfit.WORK
 
 var facing: Vector2 = Vector2.DOWN
+var outfit: Outfit = Outfit.WORK
 var _walk_clock: float = 0.0
 
 const SKIN := Color("#d99a70")
+const SKIN_LIGHT := Color("#e9ad83")
 const BEARD := Color("#33251f")
 const SHIRT := Color("#315d9b")
 const SHIRT_LIGHT := Color("#4779b6")
+const SINGLET := Color("#eee5d3")
+const SHORTS := Color("#34465f")
 const TROUSERS := Color("#55412f")
 const BOOTS := Color("#283d2e")
 const HAIR := Color("#29221e")
+const CAP := Color("#29243b")
 
 func _ready() -> void:
     add_to_group("player")
     motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
-    queue_redraw()
+    set_outfit(starting_outfit)
 
 func _physics_process(delta: float) -> void:
     var input_vector := Input.get_vector("move_left", "move_right", "move_up", "move_down")
@@ -33,32 +42,62 @@ func _physics_process(delta: float) -> void:
     move_and_slide()
     queue_redraw()
 
+func set_outfit(next_outfit: Outfit) -> void:
+    outfit = next_outfit
+    queue_redraw()
+
+func get_outfit() -> Outfit:
+    return outfit
+
 func _draw() -> void:
-    var bob := 1.0 if velocity.length_squared() > 1.0 and int(_walk_clock) % 2 == 0 else 0.0
-    # Shadow
-    draw_rect(Rect2(-13, 17, 26, 5), Color("#30432b"))
-    # Boots and legs
-    draw_rect(Rect2(-11, 10 + bob, 8, 10), TROUSERS)
-    draw_rect(Rect2(3, 10 - bob, 8, 10), TROUSERS)
-    draw_rect(Rect2(-12, 18 + bob, 10, 5), BOOTS)
-    draw_rect(Rect2(2, 18 - bob, 10, 5), BOOTS)
-    # Broad torso and round belly
-    draw_rect(Rect2(-15, -7, 30, 21), SHIRT)
-    draw_rect(Rect2(-17, -3, 34, 12), SHIRT_LIGHT)
-    draw_rect(Rect2(-12, 9, 24, 4), Color("#47372b"))
-    # Head, hair and full beard
+    var moving := velocity.length_squared() > 1.0
+    var bob := 1.0 if moving and int(_walk_clock) % 2 == 0 else 0.0
+    var is_home := outfit != Outfit.WORK
+    var is_shirtless := outfit == Outfit.HOME_SHIRTLESS or outfit == Outfit.SLEEP
+
+    # Shadow and legs: home outfits use shorts and bare feet.
+    draw_rect(Rect2(-14, 17, 28, 5), Color("#30432b"))
+    if is_home:
+        draw_rect(Rect2(-12, 9 + bob, 10, 11), SHORTS)
+        draw_rect(Rect2(2, 9 - bob, 10, 11), SHORTS)
+        draw_rect(Rect2(-10, 19 + bob, 7, 3), SKIN)
+        draw_rect(Rect2(3, 19 - bob, 7, 3), SKIN)
+    else:
+        draw_rect(Rect2(-11, 10 + bob, 8, 10), TROUSERS)
+        draw_rect(Rect2(3, 10 - bob, 8, 10), TROUSERS)
+        draw_rect(Rect2(-12, 18 + bob, 10, 5), BOOTS)
+        draw_rect(Rect2(2, 18 - bob, 10, 5), BOOTS)
+
+    # Broad torso and rounded belly retain Sono's approved chubby silhouette.
+    if outfit == Outfit.WORK:
+        draw_rect(Rect2(-15, -7, 30, 21), SHIRT)
+        draw_rect(Rect2(-17, -3, 34, 12), SHIRT_LIGHT)
+        draw_rect(Rect2(-12, 9, 24, 4), Color("#47372b"))
+        draw_rect(Rect2(-1, -3, 2, 2), Color("#e7d7a4"))
+    elif outfit == Outfit.HOME_SINGLET:
+        draw_rect(Rect2(-16, -7, 32, 22), SKIN)
+        draw_rect(Rect2(-12, -8, 24, 19), SINGLET)
+        draw_rect(Rect2(-15, -7, 5, 9), SINGLET)
+        draw_rect(Rect2(10, -7, 5, 9), SINGLET)
+        draw_rect(Rect2(-12, 10, 24, 4), SKIN)
+    else:
+        # Shirtless relaxed / sleep look with a visible rounded belly.
+        draw_rect(Rect2(-16, -7, 32, 22), SKIN)
+        draw_rect(Rect2(-14, -4, 28, 14), SKIN_LIGHT)
+        draw_rect(Rect2(-12, 10, 24, 4), SKIN)
+
+    # Head, hair and full beard. Home and sleep states never draw a cap.
     draw_rect(Rect2(-9, -24, 18, 17), SKIN)
     draw_rect(Rect2(-10, -27, 20, 6), HAIR)
+    if outfit == Outfit.WORK:
+        draw_rect(Rect2(-11, -29, 22, 7), CAP)
+        draw_rect(Rect2(-8, -23, 17, 3), Color("#4a4263"))
     draw_rect(Rect2(-8, -19, 16, 11), BEARD)
     draw_rect(Rect2(-6, -12, 12, 5), BEARD)
-    # Face details visible from the front; side/back remain readable silhouettes.
+
     if facing.y >= -0.4:
         draw_rect(Rect2(-5, -19, 2, 2), Color("#201a17"))
         draw_rect(Rect2(3, -19, 2, 2), Color("#201a17"))
-    # Small shirt buttons
-    draw_rect(Rect2(-1, -3, 2, 2), Color("#e7d7a4"))
-
-    # Direction marker on back-facing view
     if facing.y < -0.4:
         draw_rect(Rect2(-7, -21, 14, 8), HAIR)
 
