@@ -13,6 +13,7 @@ const RUBBER_TREE_SCENE := preload("res://scenes/interactables/rubber_tree.tscn"
 const RUBBER_BUYER_SCENE := preload("res://scenes/interactables/rubber_buyer.tscn")
 const FARM_SHOPKEEPER_SCENE := preload("res://scenes/interactables/farm_shopkeeper.tscn")
 const SONO_HOME_SCENE := preload("res://scenes/world/sono_home.tscn")
+const PET_CAT_SCENE := preload("res://scenes/interactables/pet_cat.tscn")
 
 func _ready() -> void:
     _create_world_bounds()
@@ -20,6 +21,7 @@ func _ready() -> void:
     _spawn_buyer()
     _spawn_shopkeeper()
     _spawn_home()
+    _spawn_pet_cat()
     queue_redraw()
 
 func _draw() -> void:
@@ -112,3 +114,14 @@ func _on_bed_interacted() -> void:
     if player.global_position.distance_to(Vector2(800, 850)) > 150.0:
         return
     LifeManager.rest_at_home()
+
+func _spawn_pet_cat() -> void:
+    var cat: Area2D = PET_CAT_SCENE.instantiate()
+    cat.position = Vector2(735, 875)
+    cat.interacted.connect(_on_pet_cat_interacted)
+    add_child(cat)
+
+func _on_pet_cat_interacted(_cat: Node) -> void:
+    var panel := get_tree().get_first_node_in_group("pet_cat_ui")
+    if panel != null:
+        panel.open_pet_menu()
