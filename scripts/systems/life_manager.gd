@@ -38,7 +38,19 @@ func set_hunger(value: float) -> void:
     hunger_changed.emit(hunger, max_hunger)
 
 func can_work() -> bool:
-    return stamina > 0.0 and hunger > 0.0
+    return stamina >= 5.0 and hunger > 0.0
+
+func spend_work_stamina(amount: float) -> bool:
+    if amount <= 0.0:
+        return true
+    if hunger <= 0.0:
+        life_message.emit("Sono terlalu lapar untuk bekerja. Makan terlebih dahulu.")
+        return false
+    if stamina < amount:
+        life_message.emit("Stamina Sono tidak cukup untuk bekerja. Istirahat atau makan dahulu.")
+        return false
+    set_stamina(stamina - amount)
+    return true
 
 func buy_meal() -> bool:
     const MEAL_PRICE := 2500
