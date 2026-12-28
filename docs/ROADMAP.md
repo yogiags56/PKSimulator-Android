@@ -43,7 +43,8 @@
 ## Milestone 6 — Life simulation
 - [ ] Add home activities and food
 - [x] Add prototype day/night clock, stamina, and rest (home/bed restriction pending)
-- [ ] Add villagers, pets, weather, and additional locations
+- [ ] Add villagers, weather effects, and additional locations
+- [x] Add first interactive pet cat with feeding and affection prototype
 
 ## Release preparation
 - [ ] Android input and aspect-ratio testing
