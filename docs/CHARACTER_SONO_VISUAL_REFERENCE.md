@@ -44,3 +44,13 @@ Both variants retain Sono's established chubby body proportions, black hair, thi
 - Outdoor / plantation work: canonical cap, blue shirt, dark trousers and boots.
 - Relaxing at home: one of the two approved casual variants, no cap.
 - Sleeping: no cap; use the home/sleep outfit.
+
+## Home outfit visual development
+A supplementary visual concept sheet has been created for the approved home/sleep clothing rules. It explores:
+- Outdoor farmer outfit with cap and blue shirt.
+- Home singlet with shorts, no cap.
+- Shirtless home outfit with shorts, no cap.
+- Sleep outfit with no cap.
+- Home activities such as sitting, eating, drinking, reclining, entering bed, sleeping, and waking.
+
+This supplementary sheet is a visual reference only. It is not a production-ready sprite atlas. The implementation must use clean individual transparent frames, consistent frame bounds, and validated animation timing.
