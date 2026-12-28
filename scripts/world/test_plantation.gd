@@ -10,10 +10,12 @@ const TREE_TRUNK := Color("#765033")
 const LEAF_DARK := Color("#245b35")
 const LEAF_LIGHT := Color("#397d42")
 const RUBBER_TREE_SCENE := preload("res://scenes/interactables/rubber_tree.tscn")
+const RUBBER_BUYER_SCENE := preload("res://scenes/interactables/rubber_buyer.tscn")
 
 func _ready() -> void:
     _create_world_bounds()
     _spawn_rubber_trees()
+    _spawn_buyer()
     queue_redraw()
 
 func _draw() -> void:
@@ -65,3 +67,14 @@ func _add_wall(wall_position: Vector2, wall_size: Vector2) -> void:
     body.position = wall_position
     body.add_child(collision)
     add_child(body)
+
+func _spawn_buyer() -> void:
+    var buyer: Area2D = RUBBER_BUYER_SCENE.instantiate()
+    buyer.position = Vector2(800, 510)
+    buyer.interacted.connect(_on_buyer_interacted)
+    add_child(buyer)
+
+func _on_buyer_interacted() -> void:
+    var panel := get_tree().get_first_node_in_group("rubber_buyer_ui")
+    if panel != null:
+        panel.open_market()
