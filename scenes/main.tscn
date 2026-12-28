@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/world/test_plantation.tscn" id="1_world"]
 [ext_resource type="PackedScene" path="res://scenes/characters/sono.tscn" id="2_sono"]
@@ -9,6 +9,7 @@
 [ext_resource type="Script" path="res://scripts/ui/farm_shop_panel.gd" id="7_shop_ui"]
 [ext_resource type="Script" path="res://scripts/ui/life_status_hud.gd" id="8_life_ui"]
 [ext_resource type="Script" path="res://scripts/ui/weather_hud.gd" id="9_weather_ui"]
+[ext_resource type="Script" path="res://scripts/ui/pet_cat_panel.gd" id="10_pet_ui"]
 
 [node name="Main" type="Node2D"]
 
@@ -37,3 +38,6 @@ script = ExtResource("8_life_ui")
 
 [node name="WeatherHUD" type="CanvasLayer" parent="."]
 script = ExtResource("9_weather_ui")
+
+[node name="PetCatPanel" type="CanvasLayer" parent="."]
+script = ExtResource("10_pet_ui")
