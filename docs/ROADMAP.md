@@ -15,6 +15,13 @@
 - [ ] Replace placeholder home, warehouse, and warung drawings with modular pixel-art scenes
 - [ ] Validate visual readability and performance on Android
 
+## Sono outfit states
+- [x] Define canonical work, home-singlet, home-shirtless, and sleep outfit states
+- [x] Add a procedural placeholder outfit switch API to Sono (set_outfit / get_outfit)
+- [ ] Connect home entry/exit and sleep/wake interactions to outfit changes
+- [ ] Replace procedural outfit drawings with production transparent sprite frames
+- [ ] Add dedicated home activities and sleep animation
+
 ## Milestone 1 — Player and test environment
 - [x] Implement Sono movement and collision (initial prototype)
 - [x] Add a small test plantation (placeholder pixel map)
