@@ -45,3 +45,6 @@ The player script now optionally detects a child node named `AnimatedSprite2D`. 
 The last facing direction is retained while idle. If the node, resource, or requested animation is missing, the procedural renderer remains visible as a fallback. When a valid SpriteFrames resource is assigned, procedural drawing is suppressed so the two renderers do not overlap.
 
 This is controller-side preparation only. No AnimatedSprite2D node or SpriteFrames resource has been committed, because the PNG source still needs a clean, verified import into the repository. Godot parsing and Android runtime behavior have not been tested in this environment.
+
+## Fallback safety fix
+The optional sprite controller now only suppresses procedural drawing while the AnimatedSprite2D is actually visible. If a requested directional animation is missing, the sprite node is hidden and the procedural Sono drawing remains visible. This avoids an empty player caused by an incomplete SpriteFrames resource.
