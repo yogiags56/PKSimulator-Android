@@ -18,7 +18,8 @@ func save_game() -> bool:
         "upgrades": UpgradeManager.levels,
         "player": {"position_x": player.global_position.x, "position_y": player.global_position.y} if player != null else {},
         "trees": tree_data,
-        "pet": PetManager.get_save_data()
+        "pet": PetManager.get_save_data(),
+        "pet_cats": _get_pet_cat_data()
     }
     var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
     if file == null:
@@ -69,6 +70,18 @@ func load_game() -> bool:
     for i in range(mini(saved_trees.size(), trees.size())):
         trees[i].load_save_data(saved_trees[i])
     PetManager.load_save_data(data.get("pet", {}))
+    _load_pet_cat_data(data.get("pet_cats", []))
     GameClock.time_changed.emit(GameClock.get_hour(), GameClock.get_minute(), GameClock.day)
     load_completed.emit(true, "Permainan berhasil dimuat.")
     return true
+
+func _get_pet_cat_data() -> Array[Dictionary]:
+    var result: Array[Dictionary] = []
+    for cat in get_tree().get_nodes_in_group("pet_cats"):
+        result.append(cat.get_save_data())
+    return result
+
+func _load_pet_cat_data(saved_cats: Array) -> void:
+    var cats := get_tree().get_nodes_in_group("pet_cats")
+    for i in range(mini(saved_cats.size(), cats.size())):
+        cats[i].load_save_data(saved_cats[i])
