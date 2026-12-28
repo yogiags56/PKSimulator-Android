@@ -12,6 +12,7 @@ var facing: Vector2 = Vector2.DOWN
 var outfit: Outfit = Outfit.WORK
 var _walk_clock: float = 0.0
 var has_bathed: bool = false
+var _animated_sprite: AnimatedSprite2D
 
 const SKIN := Color("#d99a70")
 const SKIN_LIGHT := Color("#e9ad83")
@@ -29,6 +30,8 @@ func _ready() -> void:
     add_to_group("player")
     motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
     set_outfit(starting_outfit)
+    _animated_sprite = get_node_or_null("AnimatedSprite2D") as AnimatedSprite2D
+    _update_sprite_animation()
 
 func _physics_process(delta: float) -> void:
     var input_vector := Input.get_vector("move_left", "move_right", "move_up", "move_down")
@@ -41,6 +44,7 @@ func _physics_process(delta: float) -> void:
         _walk_clock = 0.0
 
     move_and_slide()
+    _update_sprite_animation()
     queue_redraw()
 
 func set_outfit(next_outfit: Outfit) -> void:
@@ -55,6 +59,9 @@ func take_shower() -> void:
 
 
 func _draw() -> void:
+    # Keep procedural art as fallback until real SpriteFrames are assigned.
+    if _has_configured_sprite():
+        return
     var moving := velocity.length_squared() > 1.0
     var bob := 1.0 if moving and int(_walk_clock) % 2 == 0 else 0.0
     var is_home := outfit != Outfit.WORK
@@ -105,6 +112,29 @@ func _draw() -> void:
         draw_rect(Rect2(3, -19, 2, 2), Color("#201a17"))
     if facing.y < -0.4:
         draw_rect(Rect2(-7, -21, 14, 8), HAIR)
+
+
+func _has_configured_sprite() -> bool:
+    return _animated_sprite != null and _animated_sprite.sprite_frames != null
+
+func _update_sprite_animation() -> void:
+    if not _has_configured_sprite():
+        return
+
+    var direction_name := "down"
+    if absf(facing.x) > absf(facing.y):
+        direction_name = "right" if facing.x > 0.0 else "left"
+    else:
+        direction_name = "down" if facing.y >= 0.0 else "up"
+
+    var animation_name := ("walk_" if velocity.length_squared() > 1.0 else "idle_") + direction_name
+    if _animated_sprite.sprite_frames.has_animation(animation_name):
+        if _animated_sprite.animation != animation_name or not _animated_sprite.is_playing():
+            _animated_sprite.play(animation_name)
+        _animated_sprite.visible = true
+    else:
+        # Missing directional animation: retain procedural fallback.
+        _animated_sprite.visible = false
 
 func get_facing_direction() -> Vector2:
     return facing
