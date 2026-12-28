@@ -49,6 +49,17 @@ func _refresh(_value: Variant = null) -> void:
     balance_label.text = "Uang Sono: Rp %s" % _format_money(EconomyManager.balance)
     for child in rows.get_children():
         child.queue_free()
+    var food_row := HBoxContainer.new()
+    var food_info := Label.new()
+    food_info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    food_info.text = "Makanan Kucing (+5)\\nPersediaan: %d" % PetManager.food_stock
+    food_row.add_child(food_info)
+    var food_buy := Button.new()
+    food_buy.text = "Beli Rp 1.500"
+    food_buy.disabled = EconomyManager.balance < 1500
+    food_buy.pressed.connect(_buy_cat_food)
+    food_row.add_child(food_buy)
+    rows.add_child(food_row)
     for upgrade_id in IDS:
         var definition: Dictionary = UpgradeManager.DEFINITIONS[upgrade_id]
         var level := UpgradeManager.get_level(upgrade_id)
@@ -81,3 +92,7 @@ func _format_money(value: int) -> String:
         if count % 3 == 0 and i > 0:
             result = "." + result
     return result
+
+func _buy_cat_food() -> void:
+    PetManager.buy_food()
+    _refresh()
