@@ -6,6 +6,15 @@
 - [x] Document game concept and architecture
 - [ ] Open and run project in Godot editor to verify import and runtime
 
+## Visual redesign — foundation
+- [x] Approve detailed pixel-art direction with 2D top-down camera
+- [x] Document visual direction and first-area layout
+- [x] Replace checkerboard test ground with varied grass patches, dirt-path edging, and sparse ground details
+- [ ] Replace procedural ground with a production terrain tileset
+- [ ] Create production Sono sprite sheet with four-direction idle/walk animation
+- [ ] Replace placeholder home, warehouse, and warung drawings with modular pixel-art scenes
+- [ ] Validate visual readability and performance on Android
+
 ## Milestone 1 — Player and test environment
 - [x] Implement Sono movement and collision (initial prototype)
 - [x] Add a small test plantation (placeholder pixel map)
