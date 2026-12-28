@@ -24,3 +24,23 @@ The user approved the second, chubbier Sono concept sheet as the canonical visua
 
 ## Visual approval boundary
 The approved image is a character-design reference only. It is not yet a production-ready sprite sheet: individual frame dimensions, transparent backgrounds, grid alignment, and animation timing still need to be prepared and tested in Godot.
+
+## Home and sleep outfits (approved)
+Sono must not wear his cap while indoors at home or when sleeping.
+
+### Relaxing at home
+Two approved casual variants:
+1. Sleeveless undershirt (singlet) with shorts, no cap.
+2. Shirtless with shorts, no cap.
+
+Both variants retain Sono's established chubby body proportions, black hair, thick beard and moustache. Keep the design modest and suitable for a cozy life-simulation game.
+
+### Sleeping
+- No cap.
+- Use simple sleepwear / relaxed home clothing; the approved shirtless-with-shorts or singlet-with-shorts look can be used for the at-home sleep sequence.
+- Do not show the outdoor farmer cap outfit in bed or sleep animations.
+
+### Outfit state rules
+- Outdoor / plantation work: canonical cap, blue shirt, dark trousers and boots.
+- Relaxing at home: one of the two approved casual variants, no cap.
+- Sleeping: no cap; use the home/sleep outfit.
