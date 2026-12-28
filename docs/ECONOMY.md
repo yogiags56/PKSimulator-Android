@@ -14,6 +14,15 @@ The game uses Indonesian rupiah (Rp) for player-facing prices.
 
 Items should have explicit stack limits and weight values where appropriate. The backpack and home storage have separate capacities.
 
+## Prototype implementation
+
+- EconomyManager starts Sono with Rp 25,000.
+- A deterministic daily latex price is generated for repeatable tests.
+- Quality multipliers: S 1.25, A 1.12, B 1.00, C 0.85.
+- Pak Nur is placed in the test plantation and opens a sale panel when tapped.
+- The sale panel sells fresh latex from the backpack and credits Sono's wallet.
+- Current prototype prices and starting balance are temporary balancing values.
+
 ## Selling
 
 The player visits the rubber collector (initial NPC concept: Pak Nur), chooses an item and quantity, reviews the unit price and total, then confirms the sale.
