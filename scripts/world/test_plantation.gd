@@ -13,6 +13,9 @@ const RUBBER_TREE_SCENE := preload("res://scenes/interactables/rubber_tree.tscn"
 const RUBBER_BUYER_SCENE := preload("res://scenes/interactables/rubber_buyer.tscn")
 const FARM_SHOPKEEPER_SCENE := preload("res://scenes/interactables/farm_shopkeeper.tscn")
 const SONO_HOME_SCENE := preload("res://scenes/world/sono_home.tscn")
+const HOME_SHOWER_SCENE := preload("res://scenes/world/home_shower.tscn")
+const HOME_WARDROBE_SCENE := preload("res://scenes/world/home_wardrobe.tscn")
+const WARDROBE_PANEL_SCRIPT := preload("res://scripts/ui/home_wardrobe_panel.gd")
 const PET_CAT_SCENE := preload("res://scenes/interactables/pet_cat.tscn")
 const VILLAGE_NPC_SCENE := preload("res://scenes/interactables/village_npc.tscn")
 const VILLAGE_WARUNG_SCENE := preload("res://scenes/interactables/village_warung.tscn")
@@ -23,22 +26,14 @@ func _ready() -> void:
     _spawn_buyer()
     _spawn_shopkeeper()
     _spawn_home()
+    _spawn_home_shower()
+    _spawn_home_wardrobe()
+    _spawn_wardrobe_panel()
     _spawn_pet_cat()
     _spawn_village_npc()
     _spawn_village_warung()
     queue_redraw()
 
-func _process(_delta: float) -> void:
-    _update_sono_home_outfit()
-
-func _update_sono_home_outfit() -> void:
-    var player := get_tree().get_first_node_in_group("player")
-    if player == null or not player.has_method("set_outfit"):
-        return
-    var distance_to_home: float = player.global_position.distance_to(Vector2(800, 850))
-    var desired_outfit: int = 1 if distance_to_home <= 115.0 else 0
-    if player.get_outfit() != desired_outfit:
-        player.set_outfit(desired_outfit)
 
 func _draw() -> void:
     _draw_grass_ground()
@@ -184,13 +179,50 @@ func _on_bed_interacted() -> void:
         return
     if player.global_position.distance_to(Vector2(800, 850)) > 150.0:
         return
-    # Briefly switch to the cap-free sleep outfit before advancing to morning.
+    if player.get_outfit() == 0:
+        var panel := get_tree().get_first_node_in_group("home_wardrobe_ui")
+        if panel != null:
+            panel.open_for_player(player)
+        return
     player.set_outfit(3)
     await get_tree().create_timer(1.0).timeout
     LifeManager.rest_at_home()
-    # Sono wakes up at home in his casual singlet outfit.
     if is_instance_valid(player):
         player.set_outfit(1)
+
+func _spawn_home_shower() -> void:
+    var shower: Area2D = HOME_SHOWER_SCENE.instantiate()
+    shower.position = Vector2(730, 820)
+    shower.shower_interacted.connect(_on_shower_interacted)
+    add_child(shower)
+
+func _on_shower_interacted() -> void:
+    var player := get_tree().get_first_node_in_group("player")
+    if player == null or player.global_position.distance_to(Vector2(730, 820)) > 100.0:
+        return
+    player.take_shower()
+    var panel := get_tree().get_first_node_in_group("home_wardrobe_ui")
+    if panel != null:
+        panel.open_for_player(player)
+
+func _spawn_home_wardrobe() -> void:
+    var wardrobe: Area2D = HOME_WARDROBE_SCENE.instantiate()
+    wardrobe.position = Vector2(870, 820)
+    wardrobe.wardrobe_interacted.connect(_on_wardrobe_interacted)
+    add_child(wardrobe)
+
+func _on_wardrobe_interacted() -> void:
+    var player := get_tree().get_first_node_in_group("player")
+    if player == null or player.global_position.distance_to(Vector2(870, 820)) > 100.0:
+        return
+    var panel := get_tree().get_first_node_in_group("home_wardrobe_ui")
+    if panel != null:
+        panel.open_for_player(player)
+
+func _spawn_wardrobe_panel() -> void:
+    var panel := WARDROBE_PANEL_SCRIPT.new()
+    panel.add_to_group("home_wardrobe_ui")
+    add_child(panel)
 
 func _spawn_pet_cat() -> void:
     var cat: Area2D = PET_CAT_SCENE.instantiate()
