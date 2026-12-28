@@ -84,8 +84,8 @@ func _refresh_panel() -> void:
     match int(selected_tree.state):
         0:
             action_button.text = "🔪 SADAP POHON"
-            action_button.disabled = false
-            hint_label.text = "Mulai penyadapan. Getah akan terkumpul mengikuti waktu permainan."
+            action_button.disabled = not LifeManager.can_work()
+            hint_label.text = "Biaya 5 stamina. Lapar harus di atas 0 untuk mulai menyadap."
         1:
             action_button.text = "SEDANG MENGUMPULKAN"
             action_button.disabled = true
@@ -103,9 +103,15 @@ func _on_action_pressed() -> void:
     if not is_instance_valid(selected_tree):
         return
     if int(selected_tree.state) == 0:
+        if not LifeManager.spend_work_stamina(5.0):
+            _refresh_panel()
+            return
         minigame.start(selected_tree)
         return
     elif int(selected_tree.state) == 2:
+        if not LifeManager.spend_work_stamina(2.0):
+            _refresh_panel()
+            return
         var harvest: Dictionary = selected_tree.harvest_latex()
         var amount := float(harvest.get("amount", 0.0))
         var quality := str(harvest.get("quality", "B"))
