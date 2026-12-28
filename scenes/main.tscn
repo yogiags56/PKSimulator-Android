@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/world/test_plantation.tscn" id="1_world"]
 [ext_resource type="PackedScene" path="res://scenes/characters/sono.tscn" id="2_sono"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://scripts/ui/rubber_tree_panel.gd" id="4_tree_ui"]
 [ext_resource type="Script" path="res://scripts/ui/inventory_hud.gd" id="5_inventory"]
 [ext_resource type="Script" path="res://scripts/ui/rubber_buyer_panel.gd" id="6_buyer_ui"]
+[ext_resource type="Script" path="res://scripts/ui/farm_shop_panel.gd" id="7_shop_ui"]
 
 [node name="Main" type="Node2D"]
 
@@ -25,3 +26,6 @@ script = ExtResource("5_inventory")
 
 [node name="RubberBuyerPanel" type="CanvasLayer" parent="."]
 script = ExtResource("6_buyer_ui")
+
+[node name="FarmShopPanel" type="CanvasLayer" parent="."]
+script = ExtResource("7_shop_ui")
