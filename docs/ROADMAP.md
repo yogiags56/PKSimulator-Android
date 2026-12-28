@@ -39,7 +39,8 @@
 - [ ] Add home storage and save/load
 
 ## Milestone 6 — Life simulation
-- [ ] Add home activities, food, stamina, and rest
+- [ ] Add home activities and food
+- [x] Add prototype day/night clock, stamina, and rest (home/bed restriction pending)
 - [ ] Add villagers, pets, weather, and additional locations
 
 ## Release preparation
