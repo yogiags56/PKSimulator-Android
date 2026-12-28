@@ -42,10 +42,11 @@ func open_for_player(player: Node) -> void:
 
 func _refresh_buttons(player: Node) -> void:
     var layout := _panel.get_child(0) as VBoxContainer
-    for index in range(2, 5):
-        var button := layout.get_child(index) as Button
-        var target_outfit := index - 1
-        button.disabled = not player.has_bathed and player.get_outfit() != target_outfit
+    var targets: Array[int] = [1, 2, 0]
+    for index in range(3):
+        var button := layout.get_child(index + 2) as Button
+        var target_outfit := targets[index]
+        button.disabled = (not player.has_bathed and player.get_outfit() != target_outfit) or player.get_outfit() == target_outfit
 
 func _add_choice(layout: VBoxContainer, label_text: String, target_outfit: int) -> void:
     var button := Button.new()
