@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/home_sleep_spot.gd" id="1_home"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_home"]
+radius = 90.0
+
+[node name="SonoHome" type="Area2D"]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1_home")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 20)
+shape = SubResource("CircleShape2D_home")
