@@ -130,6 +130,7 @@ func _build_minigame() -> void:
     minigame.finished.connect(_on_minigame_finished)
 
 func _on_minigame_finished(success: bool, grade: String) -> void:
+    minigame.close_minigame()
     if success:
         hint_label.text = "Penyadapan berhasil! Kualitas sayatan: " + grade
     else:
