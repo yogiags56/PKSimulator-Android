@@ -2,25 +2,38 @@
 
 ## Interaction
 
-A rubber tree is an interactable world object. When Sono is close enough and the player taps it, show a context panel with the tree's level, condition, current state, estimated yield, and available action.
+A rubber tree is an interactable world object. The player taps its trunk/tree hit area and sees a context panel with its level, current state, progress, and available action. The current prototype uses direct tree selection; proximity gating can be added when interaction range is implemented.
 
 ## Tree state machine
 
 ```text
 READY_TO_TAP
     ↓ tap action succeeds
-TAPPED / LATEX_COLLECTING
-    ↓ accumulation reaches threshold
+COLLECTING
+    ↓ collection game-time threshold reached
 READY_TO_HARVEST
     ↓ player collects latex
 RECOVERING
-    ↓ recovery duration completes
+    ↓ recovery game-time threshold reached
 READY_TO_TAP
 ```
 
 Each tree owns its own state and progress. Harvesting one tree must not reset or advance another tree.
 
-## Tapping minigame
+## Current prototype behavior
+
+- Reusable scene: `scenes/interactables/rubber_tree.tscn`
+- State logic: `scripts/systems/rubber_tree.gd`
+- Context panel: `scripts/ui/rubber_tree_panel.gd`
+- Trees are spawned individually by the test plantation.
+- Prototype defaults: 120 in-game minutes to collect and 240 in-game minutes to recover.
+- Prototype clock rate: 5 in-game minutes per real second while the game is running.
+- Tree level increases the prototype latex yield by 10% per level above level 1.
+- The prototype harvest action currently reports the yield in the context panel; inventory transfer is not implemented yet.
+
+These values are temporary balancing values and should move to centralized data resources before production.
+
+## Tapping minigame — planned
 
 - Show a guided tapping line on the trunk.
 - The player traces the line with touch or mouse input.
@@ -42,15 +55,14 @@ Suggested initial grade bands (subject to playtesting):
 ## Latex accumulation
 
 - Use the game's simulation clock, never real-world elapsed time.
-- Store progress as game-time data so sleeping or loading a save can advance it consistently.
+- Current prototype advances each tree while the scene is running.
+- A centralized clock and save-aware progression are required before sleeping, pausing, or loading saves can advance the process consistently.
 - Accumulation duration and yield are balancing data, not hard-coded into UI.
 - Do not allow repeated harvests from the same tree without a new successful tapping cycle.
 
 ## Harvest interaction
 
-When the tree is ready, show a harvest panel containing estimated/current latex quantity, quality, and available carrying capacity. Confirming harvest transfers the latex to inventory and moves the tree to RECOVERING.
-
-If inventory capacity is insufficient, either harvest only the amount that fits or require the player to free capacity; the final behavior should be selected during implementation and communicated in the UI.
+When the tree is ready, show a harvest action. Confirming harvest returns a latex quantity and moves the tree to RECOVERING. The next milestone must transfer this quantity to inventory and handle capacity/overflow.
 
 ## Tree recovery
 
