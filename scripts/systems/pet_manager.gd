@@ -2,6 +2,8 @@ extends Node
 
 signal pet_stats_changed(hunger: float, affection: int)
 signal pet_message(message: String)
+signal cat_fed
+signal cat_petted
 
 var hunger: float = 75.0
 var affection: int = 0
@@ -25,12 +27,14 @@ func feed_cat() -> bool:
     hunger = minf(100.0, hunger + 40.0)
     affection = mini(100, affection + 2)
     pet_stats_changed.emit(hunger, affection)
+    cat_fed.emit()
     pet_message.emit("Kucing makan dengan lahap!")
     return true
 
 func pet_cat() -> void:
     affection = mini(100, affection + 5)
     pet_stats_changed.emit(hunger, affection)
+    cat_petted.emit()
     pet_message.emit("Sono mengelus kucing. Meong!")
  
 func get_save_data() -> Dictionary:
