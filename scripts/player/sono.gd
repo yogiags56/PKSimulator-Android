@@ -115,7 +115,7 @@ func _draw() -> void:
 
 
 func _has_configured_sprite() -> bool:
-    return _animated_sprite != null and _animated_sprite.sprite_frames != null
+    return _animated_sprite != null and _animated_sprite.sprite_frames != null and _animated_sprite.visible
 
 func _update_sprite_animation() -> void:
     if not _has_configured_sprite():
