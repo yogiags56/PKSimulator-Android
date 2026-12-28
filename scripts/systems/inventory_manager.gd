@@ -29,13 +29,18 @@ func get_storage_weight() -> float:
 func add_latex(amount_kg: float, quality: String = "B") -> float:
     if amount_kg <= 0.0:
         return 0.0
-    var available := maxf(0.0, backpack_capacity_kg - get_backpack_weight())
-    var accepted := minf(amount_kg, available)
-    if accepted <= 0.0:
+    var total_free := maxf(0.0, backpack_capacity_kg - get_backpack_weight()) + maxf(0.0, storage_capacity_kg - get_storage_weight())
+    if amount_kg > total_free:
         return 0.0
-    _add_to_stack(backpack, "fresh_latex_" + quality.to_lower(), "Lateks segar (" + quality + ")", accepted, 1.0, quality)
+    var bag_free := maxf(0.0, backpack_capacity_kg - get_backpack_weight())
+    var bag_amount := minf(amount_kg, bag_free)
+    var storage_amount := amount_kg - bag_amount
+    if bag_amount > 0.0:
+        _add_to_stack(backpack, "fresh_latex_" + quality.to_lower(), "Lateks segar (" + quality + ")", bag_amount, 1.0, quality)
+    if storage_amount > 0.0:
+        _add_to_stack(storage, "fresh_latex_" + quality.to_lower(), "Lateks segar (" + quality + ")", storage_amount, 1.0, quality)
     inventory_changed.emit()
-    return snappedf(accepted, 0.01)
+    return snappedf(amount_kg, 0.01)
 
 func transfer_to_storage(item_id: String, quantity_kg: float) -> float:
     return _transfer(backpack, storage, item_id, quantity_kg, storage_capacity_kg)
