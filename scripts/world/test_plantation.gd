@@ -28,6 +28,18 @@ func _ready() -> void:
     _spawn_village_warung()
     queue_redraw()
 
+func _process(_delta: float) -> void:
+    _update_sono_home_outfit()
+
+func _update_sono_home_outfit() -> void:
+    var player := get_tree().get_first_node_in_group("player")
+    if player == null or not player.has_method("set_outfit"):
+        return
+    var distance_to_home: float = player.global_position.distance_to(Vector2(800, 850))
+    var desired_outfit: int = 1 if distance_to_home <= 115.0 else 0
+    if player.get_outfit() != desired_outfit:
+        player.set_outfit(desired_outfit)
+
 func _draw() -> void:
     _draw_grass_ground()
     _draw_dirt_paths()
