@@ -24,7 +24,7 @@ func set_stamina(value: float) -> void:
 func can_work() -> bool:
     return stamina > 0.0
 
-func rest_until_morning() -> void:
+func rest_at_home() -> void:
     GameClock.advance_to_morning()
     set_stamina(max_stamina)
     rested.emit()
