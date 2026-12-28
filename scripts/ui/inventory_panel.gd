@@ -23,6 +23,7 @@ func open_inventory() -> void:
 func _build_ui() -> void:
     panel = PanelContainer.new()
     panel.set_anchors_preset(Control.PRESET_CENTER)
+    panel.set_anchors_preset(Control.PRESET_CENTER)
     panel.position = Vector2(-230, -190)
     panel.custom_minimum_size = Vector2(460, 380)
     add_child(panel)
