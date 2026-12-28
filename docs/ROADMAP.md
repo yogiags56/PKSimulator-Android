@@ -41,6 +41,7 @@
 - [ ] Add dedicated home storage and save migration
 
 ## Milestone 6 — Life simulation
+- [x] Add prototype hunger, meal stock, eating, and warung meal purchase
 - [ ] Add home activities and food
 - [x] Add prototype day/night clock, stamina, and rest (home/bed restriction pending)
 - [x] Add first village clearing, warung placeholder, and interactive villager dialogue
