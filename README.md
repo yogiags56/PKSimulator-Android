@@ -46,6 +46,7 @@ Lihat [docs/PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md) untuk penjelasan di
 - [Karakter Sono](docs/CHARACTER_SONO.md)
 - [Struktur proyek](docs/PROJECT_STRUCTURE.md)
 - [Roadmap](docs/ROADMAP.md)
+- [Ekspansi opsional](docs/OPTIONAL_EXPANSIONS.md)
 
 ## Prinsip pengembangan
 
