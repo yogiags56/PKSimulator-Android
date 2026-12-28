@@ -29,8 +29,8 @@
 - [ ] Add storage and overflow handling
 
 ## Milestone 4 — Economy
-- [ ] Add collector NPC and sale UI
-- [ ] Add daily market prices
+- [x] Add collector NPC and sale UI (initial prototype)
+- [x] Add daily market prices (prototype deterministic day cycle)
 - [ ] Add general store and purchases
 
 ## Milestone 5 — Progression
