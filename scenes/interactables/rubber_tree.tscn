@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/rubber_tree.gd" id="1_tree"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tree"]
+radius = 34.0
+
+[node name="RubberTree" type="Area2D"]
+input_pickable = true
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_tree")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 0)
+shape = SubResource("CircleShape2D_tree")
