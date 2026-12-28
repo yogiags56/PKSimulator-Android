@@ -47,6 +47,8 @@ Lihat [docs/PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md) untuk penjelasan di
 - [Struktur proyek](docs/PROJECT_STRUCTURE.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Ekspansi opsional](docs/OPTIONAL_EXPANSIONS.md)
+- [Arah visual desain ulang](docs/REDESIGN_VISUAL_DIRECTION.md)
+- [Rancangan peta area awal](docs/REDESIGN_MAP_LAYOUT.md)
 
 ## Prinsip pengembangan
 
