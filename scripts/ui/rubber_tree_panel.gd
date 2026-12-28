@@ -106,8 +106,14 @@ func _on_action_pressed() -> void:
         minigame.start(selected_tree)
         return
     elif int(selected_tree.state) == 2:
-        var amount: float = selected_tree.harvest_latex()
-        hint_label.text = "Panen berhasil: %.1f kg lateks. Inventaris akan dihubungkan pada milestone berikutnya." % amount
+        var harvest: Dictionary = selected_tree.harvest_latex()
+        var amount := float(harvest.get("amount", 0.0))
+        var quality := str(harvest.get("quality", "B"))
+        var accepted := InventoryManager.add_latex(amount, quality)
+        var leftover := amount - accepted
+        hint_label.text = "Masuk ransel: %.2f kg (kualitas %s)." % [accepted, quality]
+        if leftover > 0.0:
+            hint_label.text += " Kapasitas penuh; %.2f kg belum terbawa." % leftover
     _refresh_panel()
 
 func _panel_style() -> StyleBoxFlat:
