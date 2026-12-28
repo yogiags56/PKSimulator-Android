@@ -14,6 +14,7 @@ const RUBBER_BUYER_SCENE := preload("res://scenes/interactables/rubber_buyer.tsc
 const FARM_SHOPKEEPER_SCENE := preload("res://scenes/interactables/farm_shopkeeper.tscn")
 const SONO_HOME_SCENE := preload("res://scenes/world/sono_home.tscn")
 const PET_CAT_SCENE := preload("res://scenes/interactables/pet_cat.tscn")
+const VILLAGE_NPC_SCENE := preload("res://scenes/interactables/village_npc.tscn")
 
 func _ready() -> void:
     _create_world_bounds()
@@ -22,6 +23,7 @@ func _ready() -> void:
     _spawn_shopkeeper()
     _spawn_home()
     _spawn_pet_cat()
+    _spawn_village_npc()
     queue_redraw()
 
 func _draw() -> void:
@@ -38,6 +40,13 @@ func _draw() -> void:
     # Main dirt path and a small clearing near Sono's starting point.
     draw_rect(Rect2(0, 770, WORLD_SIZE.x, 150), PATH)
     draw_rect(Rect2(690, 400, 220, 370), PATH)
+    # Village clearing on the eastern edge, connected by a dirt road.
+    draw_rect(Rect2(1450, 250, 150, 420), PATH)
+    draw_rect(Rect2(1320, 250, 280, 210), Color("#7d9a52"))
+    draw_rect(Rect2(1370, 285, 110, 75), Color("#9a6844"))
+    draw_rect(Rect2(1358, 270, 134, 22), Color("#4c3223"))
+    draw_rect(Rect2(1410, 322, 24, 38), Color("#35251d"))
+    draw_string(ThemeDB.fallback_font, Vector2(1370, 258), "WARUNG DESA", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#fff0c9"))
 
     # Simple wooden shed at the edge of the clearing.
     draw_rect(Rect2(735, 485, 130, 90), Color("#704a2d"))
@@ -125,3 +134,14 @@ func _on_pet_cat_interacted(_cat: Node) -> void:
     var panel := get_tree().get_first_node_in_group("pet_cat_ui")
     if panel != null:
         panel.open_pet_menu()
+
+func _spawn_village_npc() -> void:
+    var npc: Area2D = VILLAGE_NPC_SCENE.instantiate()
+    npc.position = Vector2(1450, 400)
+    npc.interacted.connect(_on_village_npc_interacted)
+    add_child(npc)
+
+func _on_village_npc_interacted(npc_name: String, lines: Array[String]) -> void:
+    var panel := get_tree().get_first_node_in_group("village_dialogue_ui")
+    if panel != null:
+        panel.open_dialogue(npc_name, lines)
