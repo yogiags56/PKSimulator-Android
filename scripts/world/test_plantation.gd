@@ -39,13 +39,13 @@ func _spawn_rubber_trees() -> void:
         Vector2(180, 650), Vector2(390, 650), Vector2(600, 650), Vector2(1010, 650), Vector2(1220, 650), Vector2(1430, 650)
     ]
     for index in range(tree_positions.size()):
-        var tree: Area2D = RUBBER_TREE_SCENE.instantiate()
+        var tree: RubberTree = RUBBER_TREE_SCENE.instantiate()
         tree.position = tree_positions[index]
         tree.tree_level = 1 + (index % 3)
         tree.selected.connect(_on_tree_selected)
         add_child(tree)
 
-func _on_tree_selected(tree: Area2D) -> void:
+func _on_tree_selected(tree: RubberTree) -> void:
     var panel := get_tree().get_first_node_in_group("rubber_tree_ui")
     if panel != null:
         panel.show_tree(tree)
