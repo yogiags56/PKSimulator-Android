@@ -83,7 +83,8 @@ func harvest_latex() -> Dictionary:
         "A": quality_bonus = 1.10
         "B": quality_bonus = 1.00
         "C": quality_bonus = 0.90
-    var result := latex_yield_kg * (1.0 + float(tree_level - 1) * 0.10) * quality_bonus
+    var upgrade_bonus := UpgradeManager.get_latex_yield_multiplier() if Engine.has_singleton("UpgradeManager") else 1.0
+    var result := latex_yield_kg * (1.0 + float(tree_level - 1) * 0.10) * quality_bonus * upgrade_bonus
     var harvested := snappedf(result, 0.1)
     var harvested_quality := latex_quality
     state = TreeState.RECOVERING
