@@ -1,10 +1,11 @@
-# Pet Cat Prototype
+# Pet Cat System
 
-- One cat named Belang spawns in Sono's yard.
-- The cat is a reusable Area2D scene with a procedural pixel-art placeholder.
-- Tapping the cat opens a care panel.
-- PetManager tracks hunger (0-100), affection (0-100), and food stock.
-- Hunger decreases by 25 at each new in-game day; feeding consumes one food and restores 40 hunger.
-- Petting increases affection by 5; feeding increases affection by 2.
-- Pet state is included in save data.
-- Current limitations: single stationary cat, fixed starting food stock, no shop purchase integration, no movement/animation/pathfinding, and no runtime validation in Godot or Android.
+- Belang spawns in Sono's yard and wanders within the configured yard rectangle.
+- Procedural pixel-art animation includes walking bob, alternating legs, and a swaying tail.
+- Feeding and petting trigger brief cat reactions through PetManager signals.
+- Hunger ranges from 0 to 100; it decreases by 25 each in-game day.
+- Feeding consumes one food, restores 40 hunger, and adds 2 affection.
+- Petting adds 5 affection.
+- The farm supply shop sells 5 food portions for Rp 1.500, provided Sono has enough money.
+- Pet hunger, affection, food stock, and cat position are included in save data.
+- Current limits: one cat, no pathfinding around obstacles, no full sleep animation, no sound, and no Godot/Android runtime verification.
