@@ -26,11 +26,15 @@ func _build_ui() -> void:
     stamina_label = Label.new()
     column.add_child(stamina_label)
     sleep_button = Button.new()
-    sleep_button.text = "ISTIRAHAT (DEMO)"
-    sleep_button.pressed.connect(_sleep)
+    sleep_button.text = "SIMPAN PERMAINAN"
+    sleep_button.pressed.connect(_save)
     column.add_child(sleep_button)
     notice_label = Label.new()
     column.add_child(notice_label)
+    var load_button := Button.new()
+    load_button.text = "MUAT SAVE"
+    load_button.pressed.connect(_load)
+    column.add_child(load_button)
 
 func _refresh(hour: int, minute: int, day: int) -> void:
     clock_label.text = "Hari %d  •  %02d:%02d" % [day, hour, minute]
@@ -39,8 +43,14 @@ func _refresh(hour: int, minute: int, day: int) -> void:
 func _on_stamina_changed(current: float, maximum: float) -> void:
     stamina_label.text = "Stamina: %d / %d" % [roundi(current), roundi(maximum)]
 
-func _sleep() -> void:
-    LifeManager.rest_until_morning()
+func _save() -> void:
+    var success := SaveManager.save_game()
+    notice_label.text = "Permainan tersimpan." if success else "Gagal menyimpan."
 
 func _on_rested() -> void:
     notice_label.text = "Sono beristirahat. Hari baru dimulai!"
+    SaveManager.save_game()
+
+func _load() -> void:
+    var success := SaveManager.load_game()
+    notice_label.text = "Save berhasil dimuat." if success else "Belum ada save yang bisa dimuat."
