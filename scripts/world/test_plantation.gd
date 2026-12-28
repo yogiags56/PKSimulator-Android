@@ -12,12 +12,14 @@ const LEAF_LIGHT := Color("#397d42")
 const RUBBER_TREE_SCENE := preload("res://scenes/interactables/rubber_tree.tscn")
 const RUBBER_BUYER_SCENE := preload("res://scenes/interactables/rubber_buyer.tscn")
 const FARM_SHOPKEEPER_SCENE := preload("res://scenes/interactables/farm_shopkeeper.tscn")
+const SONO_HOME_SCENE := preload("res://scenes/world/sono_home.tscn")
 
 func _ready() -> void:
     _create_world_bounds()
     _spawn_rubber_trees()
     _spawn_buyer()
     _spawn_shopkeeper()
+    _spawn_home()
     queue_redraw()
 
 func _draw() -> void:
@@ -91,3 +93,17 @@ func _on_shopkeeper_interacted() -> void:
     var panel := get_tree().get_first_node_in_group("farm_shop_ui")
     if panel != null:
         panel.open_shop()
+
+func _spawn_home() -> void:
+    var home: Area2D = SONO_HOME_SCENE.instantiate()
+    home.position = Vector2(800, 850)
+    home.bed_interacted.connect(_on_bed_interacted)
+    add_child(home)
+
+func _on_bed_interacted() -> void:
+    var player := get_tree().get_first_node_in_group("player")
+    if player == null:
+        return
+    if player.global_position.distance_to(Vector2(800, 850)) > 150.0:
+        return
+    LifeManager.rest_at_home()
