@@ -114,3 +114,13 @@ func get_progress_ratio() -> float:
     if state == TreeState.RECOVERING:
         return clampf(progress_game_minutes / recovery_game_minutes, 0.0, 1.0)
     return 1.0 if state == TreeState.READY_TO_HARVEST else 0.0
+
+func get_save_data() -> Dictionary:
+    return {"state": int(state), "progress": progress_game_minutes, "quality": latex_quality, "level": tree_level}
+
+func load_save_data(data: Dictionary) -> void:
+    state = clampi(int(data.get("state", 0)), 0, 3) as TreeState
+    progress_game_minutes = clampf(float(data.get("progress", 0.0)), 0.0, collection_game_minutes if state == TreeState.COLLECTING else recovery_game_minutes)
+    latex_quality = str(data.get("quality", "B"))
+    tree_level = maxi(1, int(data.get("level", tree_level)))
+    queue_redraw()
