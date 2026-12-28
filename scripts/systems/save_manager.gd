@@ -17,7 +17,8 @@ func save_game() -> bool:
         "inventory": {"backpack": InventoryManager.backpack, "storage": InventoryManager.storage},
         "upgrades": UpgradeManager.levels,
         "player": {"position_x": player.global_position.x, "position_y": player.global_position.y} if player != null else {},
-        "trees": tree_data
+        "trees": tree_data,
+        "pet": PetManager.get_save_data()
     }
     var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
     if file == null:
@@ -67,6 +68,7 @@ func load_game() -> bool:
     var trees := get_tree().get_nodes_in_group("rubber_trees")
     for i in range(mini(saved_trees.size(), trees.size())):
         trees[i].load_save_data(saved_trees[i])
+    PetManager.load_save_data(data.get("pet", {}))
     GameClock.time_changed.emit(GameClock.get_hour(), GameClock.get_minute(), GameClock.day)
     load_completed.emit(true, "Permainan berhasil dimuat.")
     return true
