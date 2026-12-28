@@ -54,3 +54,13 @@ A supplementary visual concept sheet has been created for the approved home/slee
 - Home activities such as sitting, eating, drinking, reclining, entering bed, sleeping, and waking.
 
 This supplementary sheet is a visual reference only. It is not a production-ready sprite atlas. The implementation must use clean individual transparent frames, consistent frame bounds, and validated animation timing.
+
+## Sprite atlas concept — v1 (visual review)
+A new visual atlas concept has been generated to guide the production sprite work. It covers:
+- Work outfit, singlet outfit, shirtless home outfit, and sleep outfit.
+- Four-direction standing references.
+- Walk, idle, rubber-tapping, interaction, and sitting pose concepts.
+- Shower, changing clothes, eating, and sleep activity concepts.
+- Facial expression references.
+
+Important: the generated atlas is an illustrated reference sheet with labels and grouped panels. It is NOT yet a clean, transparent, uniform-grid sprite sheet and has NOT been imported into Godot. Production extraction/redrawing must create individual frame images with exact dimensions, transparent backgrounds, consistent pivots, and verified directional alignment before integration.
