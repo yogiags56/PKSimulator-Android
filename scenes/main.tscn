@@ -1,6 +1,15 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=4 format=3]
 
-[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/world/test_plantation.tscn" id="1_world"]
+[ext_resource type="PackedScene" path="res://scenes/characters/sono.tscn" id="2_sono"]
+[ext_resource type="Script" path="res://scripts/ui/mobile_controls.gd" id="3_controls"]
 
 [node name="Main" type="Node2D"]
-script = ExtResource("1_main")
+
+[node name="TestPlantation" parent="." instance=ExtResource("1_world")]
+
+[node name="Sono" parent="." instance=ExtResource("2_sono")]
+position = Vector2(800, 690)
+
+[node name="MobileControls" type="CanvasLayer" parent="."]
+script = ExtResource("3_controls")
