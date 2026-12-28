@@ -18,7 +18,9 @@
 ## Sono outfit states
 - [x] Define canonical work, home-singlet, home-shirtless, and sleep outfit states
 - [x] Add a procedural placeholder outfit switch API to Sono (set_outfit / get_outfit)
-- [ ] Connect home entry/exit and sleep/wake interactions to outfit changes
+- [x] Switch Sono to casual clothing near the home area and back to work clothes outside
+- [x] Add sleep outfit before resting and casual outfit after waking
+- [ ] Add an explicit wardrobe choice between singlet and shirtless home outfits
 - [ ] Replace procedural outfit drawings with production transparent sprite frames
 - [ ] Add dedicated home activities and sleep animation
 
