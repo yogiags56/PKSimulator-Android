@@ -28,6 +28,11 @@ func _draw() -> void:
             var tint: Color = GRASS_A if ((x / 32 + y / 32) % 2 == 0) else GRASS_B
             draw_rect(Rect2(x, y, 31, 31), tint)
 
+    if WeatherManager.is_raining():
+        draw_rect(Rect2(0, 0, WORLD_SIZE.x, WORLD_SIZE.y), Color(0.12, 0.16, 0.24, 0.18))
+    elif WeatherManager.current_weather == "cloudy":
+        draw_rect(Rect2(0, 0, WORLD_SIZE.x, WORLD_SIZE.y), Color(0.18, 0.19, 0.20, 0.10))
+
     # Main dirt path and a small clearing near Sono's starting point.
     draw_rect(Rect2(0, 770, WORLD_SIZE.x, 150), PATH)
     draw_rect(Rect2(690, 400, 220, 370), PATH)
