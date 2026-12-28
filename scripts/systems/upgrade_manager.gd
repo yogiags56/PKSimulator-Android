@@ -13,6 +13,9 @@ const DEFINITIONS := {
 
 var levels: Dictionary = {"knife": 0, "bucket": 0, "backpack": 0, "boots": 0, "warehouse": 0}
 
+func _ready() -> void:
+    _apply_upgrades()
+
 func get_level(upgrade_id: String) -> int:
     return int(levels.get(upgrade_id, 0))
 
