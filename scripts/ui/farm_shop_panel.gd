@@ -7,6 +7,7 @@ var rows: VBoxContainer
 const IDS := ["knife", "bucket", "backpack", "boots", "warehouse"]
 
 func _ready() -> void:
+    add_to_group("farm_shop_ui")
     _build_ui()
     EconomyManager.money_changed.connect(_refresh)
     UpgradeManager.upgrades_changed.connect(_refresh)
