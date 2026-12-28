@@ -36,3 +36,12 @@ The user broadly approved the current Sono appearance: chubby silhouette, thick 
 The generated sheets are concept/reference images, not clean sprite atlases. They contain presentation panels, text, and inconsistent per-frame spacing. The eight previously extracted 96x96 candidates are preliminary crops only. They must not be treated as a finished four-frame walk cycle.
 
 The current GitHub integration in this workflow supports text-file operations but not binary PNG uploads. Therefore no PNG asset is committed yet, and the existing procedural renderer remains active. Do not add texture preload paths or claim sprite integration until the actual PNG files exist in the repository.
+
+## Controller preparation update
+The player script now optionally detects a child node named `AnimatedSprite2D`. When a non-null `SpriteFrames` resource is assigned and the requested directional animation exists, the controller selects:
+- `idle_down`, `idle_up`, `idle_left`, `idle_right`
+- `walk_down`, `walk_up`, `walk_left`, `walk_right`
+
+The last facing direction is retained while idle. If the node, resource, or requested animation is missing, the procedural renderer remains visible as a fallback. When a valid SpriteFrames resource is assigned, procedural drawing is suppressed so the two renderers do not overlap.
+
+This is controller-side preparation only. No AnimatedSprite2D node or SpriteFrames resource has been committed, because the PNG source still needs a clean, verified import into the repository. Godot parsing and Android runtime behavior have not been tested in this environment.
