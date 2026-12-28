@@ -16,6 +16,7 @@ const BOOTS := Color("#283d2e")
 const HAIR := Color("#29221e")
 
 func _ready() -> void:
+    add_to_group("player")
     motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
     queue_redraw()
 
