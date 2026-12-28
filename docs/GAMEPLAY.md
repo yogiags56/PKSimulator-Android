@@ -33,14 +33,14 @@ Each tree owns its own state and progress. Harvesting one tree must not reset or
 
 These values are temporary balancing values and should move to centralized data resources before production.
 
-## Tapping minigame — planned
+## Tapping minigame — prototype implemented
 
-- Show a guided tapping line on the trunk.
-- The player traces the line with touch or mouse input.
-- Calculate accuracy from deviation from the guide.
-- Convert accuracy into a quality grade and a modest yield/quality modifier.
-- A failed attempt should not create latex; communicate the result clearly.
-- Tool level and player skill may influence tolerance or bonuses.
+- [x] Show a guided tapping line on the trunk.
+- [x] The player traces the line with touch or mouse input.
+- [x] Calculate accuracy from deviation from the guide.
+- [x] Convert accuracy into a quality grade and a modest yield/quality modifier.
+- [x] A failed attempt should not create latex; communicate the result clearly.
+- [ ] Tool level and player skill may influence tolerance or bonuses.
 
 Suggested initial grade bands (subject to playtesting):
 
