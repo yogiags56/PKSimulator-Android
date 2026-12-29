@@ -34,7 +34,7 @@ func start(tree: RubberTree) -> void:
 func _draw() -> void:
     if not visible:
         return
-    var size := get_viewport_rect().size
+    var size := self.size
     draw_rect(Rect2(Vector2.ZERO, size), Color(0.02, 0.04, 0.03, 0.86))
     var center := size * 0.5
     var trunk := Rect2(center + Vector2(-100, -155), Vector2(200, 310))
@@ -56,7 +56,7 @@ func _draw() -> void:
     if result_grade != "":
         draw_string(font, Vector2(24, 78), "HASIL: " + result_grade, HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color("#f4d66e"))
 
-func _input(event: InputEvent) -> void:
+func _gui_input(event: InputEvent) -> void:
     if not visible:
         return
     if event is InputEventScreenTouch:
@@ -64,30 +64,30 @@ func _input(event: InputEvent) -> void:
             _begin_stroke(event.position)
         else:
             _finish_stroke()
+        accept_event()
     elif event is InputEventScreenDrag:
         _add_point(event.position)
+        accept_event()
     elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
         if event.pressed:
             _begin_stroke(event.position)
         else:
             _finish_stroke()
-    elif event is InputEventMouseMotion and drawing and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+        accept_event()
+    elif event is InputEventMouseMotion and drawing:
         _add_point(event.position)
+        accept_event()
 
-func _to_local_position(viewport_position: Vector2) -> Vector2:
-    return get_global_transform_with_canvas().affine_inverse() * viewport_position
-
-func _begin_stroke(viewport_position: Vector2) -> void:
-    var position := _to_local_position(viewport_position)
+func _begin_stroke(position: Vector2) -> void:
     drawing = true
     points.clear()
     points.append(position)
     queue_redraw()
 
-func _add_point(viewport_position: Vector2) -> void:
+func _add_point(position: Vector2) -> void:
     if not drawing:
         return
-    points.append(_to_local_position(viewport_position))
+    points.append(position)
     queue_redraw()
 
 func _finish_stroke() -> void:
