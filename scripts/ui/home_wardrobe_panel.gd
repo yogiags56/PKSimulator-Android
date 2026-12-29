@@ -32,12 +32,11 @@ func _ready() -> void:
     close_button.text = "Tutup"
     close_button.pressed.connect(close)
     layout.add_child(close_button)
-
-
-func _ready() -> void:
     var player := get_tree().get_first_node_in_group("player")
     if player != null and player.has_signal("bath_status_changed"):
-        player.bath_status_changed.connect(_on_bath_status_changed)
+        var callback := Callable(self, "_on_bath_status_changed")
+        if not player.is_connected("bath_status_changed", callback):
+            player.connect("bath_status_changed", callback)
 
 func _on_bath_status_changed(_is_bathed: bool) -> void:
     var player := get_tree().get_first_node_in_group("player")
