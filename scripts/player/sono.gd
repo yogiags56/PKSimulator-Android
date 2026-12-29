@@ -14,6 +14,7 @@ var facing: Vector2 = Vector2.DOWN
 var outfit: Outfit = Outfit.WORK
 var _walk_clock: float = 0.0
 var has_bathed: bool = false
+var activity_locked: bool = false
 var _animated_sprite: AnimatedSprite2D
 
 const WORK_SPRITE_FRAMES_PATH := "res://assets/sprites/sono/sono_work_frames_v2.tres"
@@ -39,6 +40,11 @@ func _ready() -> void:
     _update_sprite_animation()
 
 func _physics_process(delta: float) -> void:
+    if activity_locked:
+        velocity = Vector2.ZERO
+        move_and_slide()
+        _update_sprite_animation()
+        return
     var input_vector := Input.get_vector("move_left", "move_right", "move_up", "move_down")
     velocity = input_vector * move_speed
 
@@ -62,6 +68,12 @@ func get_outfit() -> Outfit:
 
 func take_shower() -> void:
     set_bathed(true)
+    set_activity_locked(false)
+
+func set_activity_locked(value: bool) -> void:
+    activity_locked = value
+    if value:
+        velocity = Vector2.ZERO
 
 func set_bathed(value: bool) -> void:
     if has_bathed == value:
