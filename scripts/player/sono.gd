@@ -52,6 +52,7 @@ func _physics_process(delta: float) -> void:
 
 func set_outfit(next_outfit: Outfit) -> void:
     outfit = next_outfit
+    _update_sprite_animation()
     queue_redraw()
 
 func get_outfit() -> Outfit:
@@ -63,7 +64,9 @@ func take_shower() -> void:
 
 func _draw() -> void:
     # Keep procedural art as fallback until real SpriteFrames are assigned.
-    if _has_configured_sprite() and _animated_sprite.visible:
+    # The current atlas only contains the work outfit. Home and sleep outfits
+    # deliberately keep using the procedural drawing until their own atlases exist.
+    if outfit == Outfit.WORK and _has_configured_sprite() and _animated_sprite.visible:
         return
     var moving := velocity.length_squared() > 1.0
     var bob := 1.0 if moving and int(_walk_clock) % 2 == 0 else 0.0
@@ -137,6 +140,11 @@ func _has_configured_sprite() -> bool:
 
 func _update_sprite_animation() -> void:
     if not _has_configured_sprite():
+        return
+
+    # Never show the work-outfit atlas while Sono is wearing home/sleep clothes.
+    if outfit != Outfit.WORK:
+        _animated_sprite.visible = false
         return
 
     var direction_name := "down"
