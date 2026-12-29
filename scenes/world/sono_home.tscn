@@ -1,9 +1,12 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/home_sleep_spot.gd" id="1_home"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_home"]
 radius = 90.0
+
+[sub_resource type="RectangleShape2D" id="BedBlocker"]
+size = Vector2(140, 68)
 
 [node name="SonoHome" type="Area2D"]
 collision_layer = 1
@@ -13,3 +16,11 @@ script = ExtResource("1_home")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, 20)
 shape = SubResource("CircleShape2D_home")
+
+[node name="BedBlocker" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BedBlocker"]
+position = Vector2(0, 22)
+shape = SubResource("BedBlocker")
