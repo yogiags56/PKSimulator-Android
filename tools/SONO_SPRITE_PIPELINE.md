@@ -29,7 +29,8 @@ Do not substitute the expanded presentation/concept sheet. It contains labels, p
 7. Confirm that `assets/sprites/sono/sono_work_frames.tres` is generated.
 8. Open the Sono scene and confirm the importer assigned the resource to `AnimatedSprite2D`. Save the scene if the editor marks it modified.
 9. Run `tools/validate_sono_sprite_frames.gd`.
-10. Run the game and test movement in all four directions.
+10. Confirm the validator reports eight animations and 24 frames with the expected FPS, looping, AtlasTexture type, and 128x128 regions.
+11. Run the game and test movement in all four directions.
 
 ## Current limitations
 
@@ -80,3 +81,14 @@ Use the v2 path for the current 24-frame atlas:
 6. Test the game in Godot, then on Android.
 
 The v2 atlas is the 768x512, 6x4 layout (128x128 cells): two idle frames and four walk frames per direction. This is a generated first-pass art asset. Review frame-to-frame motion, transparent edges, and directional consistency before treating it as final art. The atlas itself is still not committed to the GitHub repository in this update.
+
+
+### v2 validator coverage
+
+The v2 validator checks more than animation names and frame counts. For each of the eight animations it checks:
+- exact frame count (2 idle / 4 walk);
+- animation speed (2 FPS idle / 8 FPS walk);
+- looping enabled;
+- every frame is an AtlasTexture with a non-null atlas and a 128x128 region.
+
+A passing result is still a structural check only. It does not judge whether the poses are visually distinct, whether the walk cycle looks natural, or whether the sprite renders correctly on Android. Run the script in Godot after the PNG has been copied into the project; it has not been executed in this repository workflow.
