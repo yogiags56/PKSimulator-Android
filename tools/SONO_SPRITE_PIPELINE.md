@@ -65,3 +65,18 @@ A cleaned 768x512 RGBA atlas has been exported as `sono_work_atlas_v2.png`, with
 To use it in this repository, copy the downloaded PNG to `assets/sprites/sono/sono_work_atlas_v2.png`, then run `inspect_sono_atlas_v2.gd`, `build_sono_sprite_frames_v2.gd`, and `validate_sono_sprite_frames_v2.gd` in that order.
 
 Art QA remains necessary: the generated source has some ground-shadow pixels and minor edge artifacts, and the walk poses are AI-generated approximations. Review the frames in Godot before treating them as final production art. The PNG is structurally compatible with the v2 importer, but this workflow has not executed Godot or tested Android playback.
+
+## v2 is now the active work-outfit target
+
+Use the v2 path for the current 24-frame atlas:
+
+`res://assets/sprites/sono/sono_work_atlas_v2.png`
+
+1. Copy the downloaded v2 atlas to the path above.
+2. Run `tools/inspect_sono_atlas_v2.gd`.
+3. Run `tools/build_sono_sprite_frames_v2.gd`.
+4. Run `tools/validate_sono_sprite_frames_v2.gd`.
+5. The Sono controller now checks for `res://assets/sprites/sono/sono_work_frames_v2.tres` at startup and loads it automatically when present. If absent, the procedural fallback remains active.
+6. Test the game in Godot, then on Android.
+
+The v2 atlas is the 768x512, 6x4 layout (128x128 cells): two idle frames and four walk frames per direction. This is a generated first-pass art asset. Review frame-to-frame motion, transparent edges, and directional consistency before treating it as final art. The atlas itself is still not committed to the GitHub repository in this update.
