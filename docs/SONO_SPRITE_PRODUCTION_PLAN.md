@@ -115,3 +115,10 @@ Production requirements remain:
 - Verify all directions at native pixel scale before updating the importer.
 
 The existing importer is still for atlas v1 (512x256, 4x2, 128x128) and must not be pointed at this concept v2 image.
+
+## Atlas v2 importer and validator scaffold
+Added `tools/build_sono_sprite_frames_v2.gd` for a future clean atlas with a measured 6-column x 4-row layout, 128x128 cells (768x512 total). Per direction row, columns 0-1 are idle frames and columns 2-5 are walk frames. The importer creates four idle animations with two frames each and four walk animations with four frames each, then attempts to assign the resource to the open Sono scene.
+
+Added `tools/validate_sono_sprite_frames_v2.gd` to require exactly 2 idle frames and 4 walk frames for each of the four directions.
+
+Important: this is a target format for a future production atlas, not a claim that such a PNG currently exists. The generated concept sheet's printed dimensions are inconsistent and must not be used as input. The v2 importer will fail safely until a clean 768x512 transparent PNG is actually placed at the required project path. Neither script has been run in Godot in this workflow.
