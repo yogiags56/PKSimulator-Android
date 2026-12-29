@@ -16,6 +16,7 @@ const SONO_HOME_SCENE := preload("res://scenes/world/sono_home.tscn")
 const HOME_SHOWER_SCENE := preload("res://scenes/world/home_shower.tscn")
 const HOME_WARDROBE_SCENE := preload("res://scenes/world/home_wardrobe.tscn")
 const WARDROBE_PANEL_SCRIPT := preload("res://scripts/ui/home_wardrobe_panel.gd")
+const SHOWER_ACTIVITY_PANEL_SCRIPT := preload("res://scripts/ui/shower_activity_panel.gd")
 const PET_CAT_SCENE := preload("res://scenes/interactables/pet_cat.tscn")
 const VILLAGE_NPC_SCENE := preload("res://scenes/interactables/village_npc.tscn")
 const VILLAGE_WARUNG_SCENE := preload("res://scenes/interactables/village_warung.tscn")
@@ -29,6 +30,7 @@ func _ready() -> void:
     _spawn_home_shower()
     _spawn_home_wardrobe()
     _spawn_wardrobe_panel()
+    _spawn_shower_activity_panel()
     _spawn_pet_cat()
     _spawn_village_npc()
     _spawn_village_warung()
@@ -201,10 +203,14 @@ func _on_shower_interacted() -> void:
     var player := get_tree().get_first_node_in_group("player")
     if player == null or player.global_position.distance_to(Vector2(730, 820)) > 100.0:
         return
-    player.take_shower()
-    var panel := get_tree().get_first_node_in_group("home_wardrobe_ui")
+    var panel := get_tree().get_first_node_in_group("shower_activity_ui")
     if panel != null:
         panel.open_for_player(player)
+
+func _spawn_shower_activity_panel() -> void:
+    var panel := SHOWER_ACTIVITY_PANEL_SCRIPT.new()
+    panel.add_to_group("shower_activity_ui")
+    add_child(panel)
 
 func _spawn_home_wardrobe() -> void:
     var wardrobe: Area2D = HOME_WARDROBE_SCENE.instantiate()
