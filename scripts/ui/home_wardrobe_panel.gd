@@ -66,7 +66,7 @@ func _choose_outfit(target_outfit: int) -> void:
         return
     player.set_outfit(target_outfit)
     if target_outfit == 0:
-        player.has_bathed = false
+        player.set_bathed(false)
     _status.text = "Pakaian berhasil diganti."
     close()
 
