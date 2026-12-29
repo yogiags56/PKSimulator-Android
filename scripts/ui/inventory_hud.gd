@@ -12,7 +12,7 @@ func _ready() -> void:
     inventory_button.text = "🧺 TAS"
     inventory_button.custom_minimum_size = Vector2(100, 48)
     inventory_button.set_anchors_preset(Control.PRESET_TOP_LEFT)
-    inventory_button.position = Vector2(18, 18)
+    inventory_button.position = Vector2(18, 88)
     inventory_button.pressed.connect(_open_inventory)
     add_child(inventory_button)
 
