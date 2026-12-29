@@ -5,6 +5,8 @@ extends CharacterBody2D
 
 enum Outfit { WORK, HOME_SINGLET, HOME_SHIRTLESS, SLEEP }
 
+signal bath_status_changed(is_bathed: bool)
+
 @export var move_speed: float = 150.0
 @export var starting_outfit: Outfit = Outfit.WORK
 
@@ -59,7 +61,13 @@ func get_outfit() -> Outfit:
     return outfit
 
 func take_shower() -> void:
-    has_bathed = true
+    set_bathed(true)
+
+func set_bathed(value: bool) -> void:
+    if has_bathed == value:
+        return
+    has_bathed = value
+    bath_status_changed.emit(has_bathed)
 
 
 func _draw() -> void:
