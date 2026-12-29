@@ -1,9 +1,12 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/farm_shopkeeper.gd" id="1_shopkeeper"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_shopkeeper"]
 radius = 32.0
+
+[sub_resource type="RectangleShape2D" id="ShopkeeperBlocker"]
+size = Vector2(36, 30)
 
 [node name="FarmShopkeeper" type="Area2D"]
 collision_layer = 1
@@ -12,3 +15,11 @@ script = ExtResource("1_shopkeeper")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_shopkeeper")
+
+[node name="ShopkeeperBlocker" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ShopkeeperBlocker"]
+position = Vector2(0, 1)
+shape = SubResource("ShopkeeperBlocker")
