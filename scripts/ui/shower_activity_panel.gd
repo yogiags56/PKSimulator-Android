@@ -7,6 +7,7 @@ const STEPS := [
     {"title": "MENGGUYUR BADAN", "description": "Sono mengguyur badan hingga basah."},
     {"title": "KERAMAS", "description": "Sono membasahi dan mencuci rambutnya."},
     {"title": "SABUNAN", "description": "Sono membersihkan badan dengan sabun."},
+    {"title": "SIKAT GIGI", "description": "Sono menyikat gigi menggunakan sikat dan pasta gigi."},
     {"title": "MEMBILAS", "description": "Sono membilas sabun dari badan dan wajah."},
     {"title": "MENGERINGKAN BADAN", "description": "Sono mengeringkan badan dengan handuk."}
 ]
@@ -21,7 +22,7 @@ var _completed := false
 var _shower_sprite: AnimatedSprite2D
 
 const SHOWER_FRAMES_PATH := "res://assets/sprites/sono/sono_shower_frames.tres"
-const STEP_ANIMATIONS := ["scoop_front", "pour_front", "shampoo_front", "soap_front", "rinse_front", "dry_front"]
+const STEP_ANIMATIONS := ["scoop_front", "pour_front", "shampoo_front", "soap_front", "brush_teeth_front", "rinse_front", "dry_front"]
 
 func _ready() -> void:
     add_to_group("shower_activity_ui")
