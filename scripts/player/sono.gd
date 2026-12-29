@@ -22,14 +22,14 @@ const WORK_SPRITE_FRAMES_PATH := "res://assets/sprites/sono/sono_work_frames_v2.
 const SKIN := Color("#d99a70")
 const SKIN_LIGHT := Color("#e9ad83")
 const BEARD := Color("#33251f")
-const SHIRT := Color("#315d9b")
-const SHIRT_LIGHT := Color("#4779b6")
+const SHIRT := Color("#77736b")
+const SHIRT_LIGHT := Color("#918b80")
 const SINGLET := Color("#eee5d3")
 const SHORTS := Color("#34465f")
-const TROUSERS := Color("#55412f")
-const BOOTS := Color("#283d2e")
+const TROUSERS := Color("#705238")
+const BOOTS := Color("#354b2b")
 const HAIR := Color("#29221e")
-const CAP := Color("#29243b")
+const CAP := Color("#8a6938")
 
 func _ready() -> void:
     add_to_group("player")
@@ -101,8 +101,11 @@ func _draw() -> void:
         draw_rect(Rect2(-10, 19 + bob, 7, 3), SKIN)
         draw_rect(Rect2(3, 19 - bob, 7, 3), SKIN)
     else:
+        # Rubber-farm workwear: brown cargo trousers and green rubber boots.
         draw_rect(Rect2(-11, 10 + bob, 8, 10), TROUSERS)
         draw_rect(Rect2(3, 10 - bob, 8, 10), TROUSERS)
+        draw_rect(Rect2(-12, 13 + bob, 5, 4), Color("#8b6945"))
+        draw_rect(Rect2(7, 13 - bob, 5, 4), Color("#8b6945"))
         draw_rect(Rect2(-12, 18 + bob, 10, 5), BOOTS)
         draw_rect(Rect2(2, 18 - bob, 10, 5), BOOTS)
 
@@ -128,8 +131,11 @@ func _draw() -> void:
     draw_rect(Rect2(-9, -24, 18, 17), SKIN)
     draw_rect(Rect2(-10, -27, 20, 6), HAIR)
     if outfit == Outfit.WORK:
-        draw_rect(Rect2(-11, -29, 22, 7), CAP)
-        draw_rect(Rect2(-8, -23, 17, 3), Color("#4a4263"))
+        # Jungle/boonie hat: broad brim, rounded crown, and a darker hat band.
+        draw_rect(Rect2(-15, -29, 30, 4), Color("#6f542f"))
+        draw_rect(Rect2(-11, -34, 22, 8), CAP)
+        draw_rect(Rect2(-10, -29, 20, 2), Color("#a9854b"))
+        draw_rect(Rect2(-8, -26, 16, 2), Color("#594326"))
     draw_rect(Rect2(-8, -19, 16, 11), BEARD)
     draw_rect(Rect2(-6, -12, 12, 5), BEARD)
 
