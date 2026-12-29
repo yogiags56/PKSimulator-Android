@@ -103,3 +103,15 @@ Added `tools/validate_sono_sprite_frames.gd`. Run it after the importer to check
 
 ## Atlas v1 alpha inspection
 The available atlas file is 512x256 RGBA and contains transparent pixels around the character art. The actual file is still in the conversation workspace and has not been committed to the repository. It therefore cannot yet be loaded by the importer from the project path. No in-game result is claimed.
+
+## Walk-cycle concept v2 review
+A new visual reference explores a four-frame walk cycle for each of the four directions, plus two idle frames per direction. It is a planning image only, not a source atlas. The displayed metadata in the concept is internally inconsistent (it mentions an 8-column grid while also claiming 512x256 and 128x128 cells), so none of those printed dimensions or frame counts are accepted as verified technical facts.
+
+Production requirements remain:
+- Measure the actual source image dimensions.
+- Choose one consistent cell size and a grid that mathematically fits the image.
+- Export isolated PNG frames with real transparency.
+- Ensure the four walk poses differ meaningfully (contact, passing, opposite contact, passing) and preserve a shared foot baseline.
+- Verify all directions at native pixel scale before updating the importer.
+
+The existing importer is still for atlas v1 (512x256, 4x2, 128x128) and must not be pointed at this concept v2 image.
