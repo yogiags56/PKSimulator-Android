@@ -91,3 +91,9 @@ The existing importer remains tied to the measured 512x256, 4x2 atlas v1 and 128
 `scenes/characters/sono.tscn` now contains a child `AnimatedSprite2D` node named exactly `AnimatedSprite2D`. It is initially hidden and has no SpriteFrames resource assigned, so the existing procedural player remains the visible fallback. The controller was adjusted so a hidden sprite node can become active after a valid SpriteFrames resource is assigned; previously the visibility check could prevent activation.
 
 This is only a scene slot, not completed sprite integration. The scene still has no PNG or SpriteFrames resource. The importer still expects the separate 512x256 / 128x128 atlas v1, and that PNG has not been committed. Do not use the expanded 104-frame concept sheet as an atlas.
+
+## Importer validation improvement
+The EditorScript now inspects the loaded image data and warns if the atlas has no alpha channel, in addition to checking the expected 512x256 dimensions. It still creates eight one-frame directional animation entries. The walk entries must be considered temporary directional poses until a true multi-frame cycle is authored.
+
+## Current integration gate
+The AnimatedSprite2D node exists in the Sono scene, but no SpriteFrames resource is assigned because the matching atlas PNG is not yet present in the repository. The atlas v1 file currently available in the conversation workspace is 512x256 RGBA, but its transparency and cell artwork still require visual QA; its presence in the workspace is not the same as being committed to GitHub. Do not report in-game sprite integration as complete until the PNG and generated resource are in the repository and the Godot scene has been opened and tested.
