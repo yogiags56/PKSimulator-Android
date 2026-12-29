@@ -19,11 +19,17 @@ func _ready() -> void:
     LifeManager.rested.connect(_on_rested)
     _refresh(GameClock.get_hour(), GameClock.get_minute(), GameClock.day)
     _refresh_life()
+    _connect_player_bath_status()
     _refresh_bath_status()
 
-func _process(_delta: float) -> void:
-    # Shower state changes through the home interaction, so keep this small HUD
-    # indicator in sync without coupling the player controller to the UI.
+func _connect_player_bath_status() -> void:
+    var player := get_tree().get_first_node_in_group("player")
+    if player != null and player.has_signal("bath_status_changed"):
+        var callback := Callable(self, "_on_bath_status_changed")
+        if not player.is_connected("bath_status_changed", callback):
+            player.connect("bath_status_changed", callback)
+
+func _on_bath_status_changed(_is_bathed: bool) -> void:
     _refresh_bath_status()
 
 func _refresh_bath_status() -> void:
