@@ -52,3 +52,8 @@ Do not mark sprite integration complete until:
 ## Next asset task
 
 Create a clean, genuine multi-frame walk cycle for each direction with consistent character scale and feet baseline. Add additional frames to the atlas and update the importer only after the exact new grid is measured and documented.
+
+## Additional execution notes
+- The inspector's cell-edge warning is advisory: it flags art touching the 128x128 boundary, which may indicate clipping or bleed but must be judged from the actual cell image.
+- The importer assigns the generated resource only when the currently edited scene contains the expected AnimatedSprite2D node. Open `scenes/characters/sono.tscn` first and save it after assignment.
+- A structural validator passing means only that eight animation names exist and each contains at least one frame. It does not certify that the walk animation is smooth.
