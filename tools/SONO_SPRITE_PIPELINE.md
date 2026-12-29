@@ -57,3 +57,11 @@ Create a clean, genuine multi-frame walk cycle for each direction with consisten
 - The inspector's cell-edge warning is advisory: it flags art touching the 128x128 boundary, which may indicate clipping or bleed but must be judged from the actual cell image.
 - The importer assigns the generated resource only when the currently edited scene contains the expected AnimatedSprite2D node. Open `scenes/characters/sono.tscn` first and save it after assignment.
 - A structural validator passing means only that eight animation names exist and each contains at least one frame. It does not certify that the walk animation is smooth.
+
+## Current deliverable: cleaned v2 atlas
+
+A cleaned 768x512 RGBA atlas has been exported as `sono_work_atlas_v2.png`, with 24 cells of 128x128 pixels. It is provided separately as a downloadable build artifact in the conversation, not committed to GitHub by this change.
+
+To use it in this repository, copy the downloaded PNG to `assets/sprites/sono/sono_work_atlas_v2.png`, then run `inspect_sono_atlas_v2.gd`, `build_sono_sprite_frames_v2.gd`, and `validate_sono_sprite_frames_v2.gd` in that order.
+
+Art QA remains necessary: the generated source has some ground-shadow pixels and minor edge artifacts, and the walk poses are AI-generated approximations. Review the frames in Godot before treating them as final production art. The PNG is structurally compatible with the v2 importer, but this workflow has not executed Godot or tested Android playback.
