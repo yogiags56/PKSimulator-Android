@@ -9,10 +9,21 @@ Sono is the player character and protagonist of Petani Karet Simulator.
 - Adult man with a stocky, chubby build
 - Full, thick dark beard
 - Dark hair
-- Blue work shirt
-- Brown work trousers
-- Green work boots
-- Optional caping hat and latex basket for work
+- Gray work shirt for plantation work
+- Brown cargo trousers with visible pockets
+- Dark green rubber boots
+- Olive/brown jungle (boonie) hat with a broad brim; mandatory for the plantation work outfit
+- Home and sleep outfits do not use the jungle hat or boots
+
+## Work outfit standard
+
+The plantation work outfit is fixed as:
+1. Jungle/boonie hat with a broad brim.
+2. Comfortable gray work shirt.
+3. Brown cargo trousers.
+4. Dark green rubber boots.
+
+The hat and boots are part of the work outfit, not optional accessories. Their silhouette and colors must remain consistent in front, back, left, and right views and during movement animations.
 
 ## Personality and presentation
 
