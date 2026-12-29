@@ -18,11 +18,16 @@ var _description_label: Label
 var _progress: ProgressBar
 var _action_button: Button
 var _completed := false
+var _shower_sprite: AnimatedSprite2D
+
+const SHOWER_FRAMES_PATH := "res://assets/sprites/sono/sono_shower_frames.tres"
+const STEP_ANIMATIONS := ["scoop_front", "pour_front", "shampoo_front", "soap_front", "rinse_front", "dry_front"]
 
 func _ready() -> void:
     add_to_group("shower_activity_ui")
     layer = 30
     _build_ui()
+    _build_sprite_preview()
     hide()
 
 func open_for_player(player: Node) -> void:
@@ -39,7 +44,7 @@ func _build_ui() -> void:
     _panel = PanelContainer.new()
     _panel.set_anchors_preset(Control.PRESET_CENTER)
     _panel.position = Vector2(-190, -145)
-    _panel.custom_minimum_size = Vector2(380, 290)
+    _panel.custom_minimum_size = Vector2(420, 390)
     add_child(_panel)
 
     var column := VBoxContainer.new()
@@ -77,10 +82,33 @@ func _build_ui() -> void:
     cancel_button.pressed.connect(_cancel)
     column.add_child(cancel_button)
 
+func _build_sprite_preview() -> void:
+    _shower_sprite = AnimatedSprite2D.new()
+    _shower_sprite.name = "SonoShowerSprite"
+    _shower_sprite.position = Vector2(0, -54)
+    _shower_sprite.scale = Vector2(2.0, 2.0)
+    _shower_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+    _shower_sprite.visible = false
+    _panel.add_child(_shower_sprite)
+    if ResourceLoader.exists(SHOWER_FRAMES_PATH):
+        var resource := load(SHOWER_FRAMES_PATH) as SpriteFrames
+        if resource != null:
+            _shower_sprite.sprite_frames = resource
+            _shower_sprite.visible = true
+
+func _play_step_animation(index: int) -> void:
+    if _shower_sprite == null or _shower_sprite.sprite_frames == null:
+        return
+    var animation_name := STEP_ANIMATIONS[clampi(index, 0, STEP_ANIMATIONS.size() - 1)]
+    if _shower_sprite.sprite_frames.has_animation(animation_name):
+        _shower_sprite.play(animation_name)
+
 func _show_step(index: int) -> void:
     _progress.value = index
     _completed = index >= STEPS.size()
     if _completed:
+        if _shower_sprite != null:
+            _shower_sprite.stop()
         _step_label.text = "MANDI SELESAI"
         _description_label.text = "Sono sudah bersih dan siap memilih pakaian."
         _action_button.text = "SELESAI"
@@ -88,6 +116,7 @@ func _show_step(index: int) -> void:
     var step: Dictionary = STEPS[index]
     _step_label.text = "%d/%d  •  %s" % [index + 1, STEPS.size(), str(step.title)]
     _description_label.text = str(step.description)
+    _play_step_animation(index)
     _action_button.text = "LANJUT"
 
 func _on_action_pressed() -> void:
