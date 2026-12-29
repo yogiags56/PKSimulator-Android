@@ -48,3 +48,22 @@ This is controller-side preparation only. No AnimatedSprite2D node or SpriteFram
 
 ## Fallback safety fix
 The optional sprite controller now only suppresses procedural drawing while the AnimatedSprite2D is actually visible. If a requested directional animation is missing, the sprite node is hidden and the procedural Sono drawing remains visible. This avoids an empty player caused by an incomplete SpriteFrames resource.
+
+## Atlas v1 technical inspection
+The current work-outfit atlas file was inspected in the working environment:
+- Image size: 512 × 256 pixels.
+- Color mode: RGBA.
+- Alpha channel: present, with fully transparent pixels and fully opaque character pixels.
+- Layout: 4 columns × 2 rows, corresponding to the eight direction/pose cells.
+
+This confirms the atlas dimensions expected by `tools/build_sono_sprite_frames.gd`. It does not establish that every cell is visually production-clean: edge halos, pixel consistency, silhouette alignment, and animation quality still need review. The walk row currently has one pose per direction, so it is a directional movement placeholder rather than a smooth walk cycle.
+
+## Manual Godot import procedure
+1. Copy the PNG to `res://assets/sprites/sono/sono_work_atlas_v1.png`.
+2. Open `tools/build_sono_sprite_frames.gd` in the Godot Script Editor.
+3. Run the EditorScript.
+4. Confirm that `res://assets/sprites/sono/sono_work_frames.tres` is created.
+5. Assign that SpriteFrames resource to a child `AnimatedSprite2D` under the Sono player node.
+6. Test all four directions and confirm the procedural fallback is hidden only when a matching animation exists.
+
+Do not treat the steps as completed until the resource is generated and the scene has been tested in Godot on Android.
