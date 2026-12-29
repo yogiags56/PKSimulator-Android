@@ -33,7 +33,7 @@ func hide_panel() -> void:
 func _build_panel() -> void:
     var panel := PanelContainer.new()
     panel.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-    panel.position = Vector2(-330, 18)
+    panel.position = Vector2(-330, 210)
     panel.custom_minimum_size = Vector2(310, 0)
     panel.add_theme_stylebox_override("panel", _panel_style())
     add_child(panel)
