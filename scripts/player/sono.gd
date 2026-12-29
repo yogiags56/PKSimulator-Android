@@ -60,7 +60,7 @@ func take_shower() -> void:
 
 func _draw() -> void:
     # Keep procedural art as fallback until real SpriteFrames are assigned.
-    if _has_configured_sprite():
+    if _has_configured_sprite() and _animated_sprite.visible:
         return
     var moving := velocity.length_squared() > 1.0
     var bob := 1.0 if moving and int(_walk_clock) % 2 == 0 else 0.0
@@ -115,7 +115,7 @@ func _draw() -> void:
 
 
 func _has_configured_sprite() -> bool:
-    return _animated_sprite != null and _animated_sprite.sprite_frames != null and _animated_sprite.visible
+    return _animated_sprite != null and _animated_sprite.sprite_frames != null
 
 func _update_sprite_animation() -> void:
     if not _has_configured_sprite():
