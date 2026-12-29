@@ -5,6 +5,7 @@ var clock_label: Label
 var stamina_label: Label
 var hunger_label: Label
 var meal_label: Label
+var bath_label: Label
 var eat_button: Button
 var sleep_button: Button
 var notice_label: Label
@@ -18,6 +19,21 @@ func _ready() -> void:
     LifeManager.rested.connect(_on_rested)
     _refresh(GameClock.get_hour(), GameClock.get_minute(), GameClock.day)
     _refresh_life()
+    _refresh_bath_status()
+
+func _process(_delta: float) -> void:
+    # Shower state changes through the home interaction, so keep this small HUD
+    # indicator in sync without coupling the player controller to the UI.
+    _refresh_bath_status()
+
+func _refresh_bath_status() -> void:
+    if bath_label == null:
+        return
+    var player := get_tree().get_first_node_in_group("player")
+    if player == null or not "has_bathed" in player:
+        bath_label.text = "Mandi: —"
+        return
+    bath_label.text = "Mandi: sudah" if player.has_bathed else "Mandi: belum"
 
 func _build_ui() -> void:
     status_panel = PanelContainer.new()
@@ -35,6 +51,8 @@ func _build_ui() -> void:
     column.add_child(hunger_label)
     meal_label = Label.new()
     column.add_child(meal_label)
+    bath_label = Label.new()
+    column.add_child(bath_label)
     eat_button = Button.new()
     eat_button.text = "MAKAN NASI BUNGKUS"
     eat_button.pressed.connect(_eat_meal)
