@@ -81,3 +81,8 @@ Prioritize the work outfit:
 - No labels, checkerboard matte, panel borders, shadows outside the sprite, or mockup pixels in the exported PNGs.
 
 Only after the work outfit is clean and tested should the other three outfit sets be produced. Activity animations (shower, rubber tapping, eating, sleeping) should be separate animation sets, not mixed into the directional locomotion atlas.
+
+## Latest visual exploration — work outfit animation sheet
+A new expanded concept image explores a fuller work-outfit animation set. It is explicitly classified as a visual reference, not an importable atlas: it contains labels, panels, checkerboard presentation, and multiple unrelated action groups. Do not slice it automatically or claim its stated frame count/64px cell size as verified.
+
+The existing importer remains tied to the measured 512x256, 4x2 atlas v1 and 128x128 cells. A production walk cycle requires separate, clean source frames with consistent foot anchors. The expanded concept does not replace that source.
