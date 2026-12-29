@@ -73,3 +73,19 @@ func _run() -> void:
     print("Sono SpriteFrames scaffold saved: " + OUTPUT_PATH)
     print("Eight direction entries created from the 4x2 atlas.")
     print("Walk entries currently contain one pose each; this is not yet a smooth walk cycle.")
+
+    var edited_root := EditorInterface.get_edited_scene_root()
+    if edited_root == null:
+        push_warning("SpriteFrames was created, but no scene is currently open. Assign it manually to Sono/AnimatedSprite2D.")
+        return
+
+    var sprite_node := edited_root.get_node_or_null("AnimatedSprite2D") as AnimatedSprite2D
+    if sprite_node == null:
+        sprite_node = edited_root.get_node_or_null("Sono/AnimatedSprite2D") as AnimatedSprite2D
+    if sprite_node == null:
+        push_warning("SpriteFrames was created, but AnimatedSprite2D was not found in the open scene.")
+        return
+
+    sprite_node.sprite_frames = frames
+    sprite_node.visible = true
+    print("Assigned SpriteFrames to " + str(sprite_node.get_path()) + ". Save the scene in the editor.")
