@@ -127,3 +127,8 @@ Important: this is a target format for a future production atlas, not a claim th
 Added `tools/inspect_sono_atlas_v2.gd`. It checks the expected 768x512 dimensions, scans all 24 cells for empty content, and warns when artwork touches a cell boundary. These checks are structural only; manual review is still required to confirm that walk frames are genuinely different, that directions are consistent, and that the feet share a stable baseline.
 
 The new v2 concept illustration remains a presentation reference and must not be copied into the atlas path as-is. It includes labels, UI panels, preview rows, and potentially inconsistent pixel-grid artwork. A clean transparent atlas still needs to be produced separately.
+
+## Latest v2 presentation review
+A new production-status infographic was generated to communicate the intended 24-frame v2 design and the import workflow. It is a presentation graphic, not a clean sprite atlas. It includes UI panels, captions, preview imagery, and repository mockups, so it must not be sliced or placed at the atlas input path.
+
+No new PNG atlas has been committed by this update. The v2 importer still requires a separately authored, clean transparent 768x512 image with exact 6x4 cells. The actual frame poses must be distinct and visually reviewed; a concept illustration showing repeated or approximate poses is not evidence of a completed walk cycle.
