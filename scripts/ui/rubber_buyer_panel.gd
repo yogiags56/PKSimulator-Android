@@ -84,16 +84,17 @@ func _refresh(_value: Variant = null) -> void:
     var quality := _selected_quality()
     var unit_price := EconomyManager.get_unit_price(quality)
     var quantity := quantity_input.value
-    var available := InventoryManager.get_latex_quantity(quality)
+    var available := InventoryManager.get_total_latex_quantity(quality)
     balance_label.text = "Uang Sono: Rp %s" % _format_money(EconomyManager.balance)
     price_label.text = "Harga pasar hari %d: Rp %s/kg" % [EconomyManager.market_day, _format_money(unit_price)]
-    preview_label.text = "Persediaan: %.2f kg\nPerkiraan pendapatan: Rp %s" % [available, _format_money(int(round(quantity * unit_price)))]
+    var sellable := minf(quantity, available)
+    preview_label.text = "Persediaan: %.2f kg\nAkan dijual: %.2f kg\nPerkiraan pendapatan: Rp %s" % [available, sellable, _format_money(int(round(sellable * unit_price)))]
     preview_label.text += "\nKualitas %s — bonus harga %.0f%%" % [quality, EconomyManager.get_quality_multiplier(quality) * 100.0]
 
 func _sell() -> void:
     var quality := _selected_quality()
     var quantity := quantity_input.value
-    var removed := InventoryManager.remove_latex(quality, quantity)
+    var available := InventoryManager.get_total_latex_quantity(quality)\n    var requested := minf(quantity, available)\n    var removed := InventoryManager.remove_latex(quality, requested)
     if removed <= 0.0:
         status_label.text = "Stok kualitas ini tidak tersedia."
         return
