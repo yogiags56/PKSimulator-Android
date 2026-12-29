@@ -122,3 +122,8 @@ Added `tools/build_sono_sprite_frames_v2.gd` for a future clean atlas with a mea
 Added `tools/validate_sono_sprite_frames_v2.gd` to require exactly 2 idle frames and 4 walk frames for each of the four directions.
 
 Important: this is a target format for a future production atlas, not a claim that such a PNG currently exists. The generated concept sheet's printed dimensions are inconsistent and must not be used as input. The v2 importer will fail safely until a clean 768x512 transparent PNG is actually placed at the required project path. Neither script has been run in Godot in this workflow.
+
+## Atlas v2 inspection tool
+Added `tools/inspect_sono_atlas_v2.gd`. It checks the expected 768x512 dimensions, scans all 24 cells for empty content, and warns when artwork touches a cell boundary. These checks are structural only; manual review is still required to confirm that walk frames are genuinely different, that directions are consistent, and that the feet share a stable baseline.
+
+The new v2 concept illustration remains a presentation reference and must not be copied into the atlas path as-is. It includes labels, UI panels, preview rows, and potentially inconsistent pixel-grid artwork. A clean transparent atlas still needs to be produced separately.
