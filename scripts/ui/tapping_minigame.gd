@@ -74,16 +74,20 @@ func _input(event: InputEvent) -> void:
     elif event is InputEventMouseMotion and drawing and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
         _add_point(event.position)
 
-func _begin_stroke(position: Vector2) -> void:
+func _to_local_position(viewport_position: Vector2) -> Vector2:
+    return get_global_transform_with_canvas().affine_inverse() * viewport_position
+
+func _begin_stroke(viewport_position: Vector2) -> void:
+    var position := _to_local_position(viewport_position)
     drawing = true
     points.clear()
     points.append(position)
     queue_redraw()
 
-func _add_point(position: Vector2) -> void:
+func _add_point(viewport_position: Vector2) -> void:
     if not drawing:
         return
-    points.append(position)
+    points.append(_to_local_position(viewport_position))
     queue_redraw()
 
 func _finish_stroke() -> void:
@@ -115,7 +119,7 @@ func _finish_stroke() -> void:
 func _calculate_accuracy() -> float:
     if points.size() < 2:
         return 0.0
-    var size := get_viewport_rect().size
+    var size := self.size
     var a := size * GUIDE_START
     var b := size * GUIDE_END
     var total := 0.0
