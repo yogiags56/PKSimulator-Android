@@ -1,7 +1,6 @@
 extends CanvasLayer
 
-## Simple staged shower interaction. Sprite animation hooks can be added once
-## the supplied shower sheet has been separated into clean frame assets.
+## Staged shower routine. Visual sprite animation is a separate asset integration task.
 
 const STEPS := [
     {"title": "MENGAMBIL AIR", "description": "Sono mengambil air dari bak penampungan dengan gayung."},
@@ -18,6 +17,7 @@ var _step_label: Label
 var _description_label: Label
 var _progress: ProgressBar
 var _action_button: Button
+var _completed := false
 
 func _ready() -> void:
     add_to_group("shower_activity_ui")
@@ -29,6 +29,9 @@ func open_for_player(player: Node) -> void:
     if not is_instance_valid(player):
         return
     _player = player
+    _completed = false
+    if _player.has_method("set_activity_locked"):
+        _player.set_activity_locked(true)
     _show_step(0)
     show()
 
@@ -66,17 +69,18 @@ func _build_ui() -> void:
 
     _action_button = Button.new()
     _action_button.custom_minimum_size = Vector2(0, 48)
-    _action_button.pressed.connect(_advance)
+    _action_button.pressed.connect(_on_action_pressed)
     column.add_child(_action_button)
 
-    var close_button := Button.new()
-    close_button.text = "BATAL / TUTUP"
-    close_button.pressed.connect(hide)
-    column.add_child(close_button)
+    var cancel_button := Button.new()
+    cancel_button.text = "BATAL / TUTUP"
+    cancel_button.pressed.connect(_cancel)
+    column.add_child(cancel_button)
 
 func _show_step(index: int) -> void:
     _progress.value = index
-    if index >= STEPS.size():
+    _completed = index >= STEPS.size()
+    if _completed:
         _step_label.text = "MANDI SELESAI"
         _description_label.text = "Sono sudah bersih dan siap memilih pakaian."
         _action_button.text = "SELESAI"
@@ -86,15 +90,23 @@ func _show_step(index: int) -> void:
     _description_label.text = str(step.description)
     _action_button.text = "LANJUT"
 
-func _advance() -> void:
-    if not is_instance_valid(_player):
+func _on_action_pressed() -> void:
+    if _completed:
         hide()
         return
     var next_index := int(_progress.value) + 1
     if next_index >= STEPS.size():
-        _player.take_shower()
+        if is_instance_valid(_player) and _player.has_method("take_shower"):
+            _player.take_shower()
         _show_step(STEPS.size())
-        _action_button.pressed.disconnect(_advance)
-        _action_button.pressed.connect(hide)
         return
     _show_step(next_index)
+
+func _cancel() -> void:
+    if is_instance_valid(_player) and _player.has_method("set_activity_locked"):
+        _player.set_activity_locked(false)
+    hide()
+
+func _notification(what: int) -> void:
+    if what == NOTIFICATION_PREDELETE and is_instance_valid(_player) and _player.has_method("set_activity_locked"):
+        _player.set_activity_locked(false)
