@@ -33,6 +33,19 @@ func _ready() -> void:
     close_button.pressed.connect(close)
     layout.add_child(close_button)
 
+
+func _ready() -> void:
+    var player := get_tree().get_first_node_in_group("player")
+    if player != null and player.has_signal("bath_status_changed"):
+        player.bath_status_changed.connect(_on_bath_status_changed)
+
+func _on_bath_status_changed(_is_bathed: bool) -> void:
+    var player := get_tree().get_first_node_in_group("player")
+    if player == null or not _panel.visible:
+        return
+    _status.text = "Sudah mandi." if player.has_bathed else "Mandi dahulu sebelum berganti pakaian."
+    _refresh_buttons(player)
+
 func open_for_player(player: Node) -> void:
     if not is_instance_valid(player):
         return
