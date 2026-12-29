@@ -26,6 +26,16 @@ func _run() -> void:
         push_error("Sono atlas must be exactly 512x256 pixels (4 columns x 2 rows).")
         return
 
+    var image := texture.get_image()
+    if image == null or image.is_empty():
+        push_error("Could not inspect Sono atlas image data.")
+        return
+    if image.detect_alpha() and image.get_used_rect().size == Vector2i.ZERO:
+        push_error("Sono atlas contains no visible pixels.")
+        return
+    if not image.detect_alpha():
+        push_warning("Sono atlas has no alpha channel; verify that the background is truly transparent.")
+
     var frames := SpriteFrames.new()
     if frames.has_animation("default"):
         frames.remove_animation("default")
@@ -61,4 +71,5 @@ func _run() -> void:
         return
 
     print("Sono SpriteFrames scaffold saved: " + OUTPUT_PATH)
-    print("Note: one frame per animation direction; add real walk-cycle frames before calling it production-ready.")
+    print("Eight direction entries created from the 4x2 atlas.")
+    print("Walk entries currently contain one pose each; this is not yet a smooth walk cycle.")
