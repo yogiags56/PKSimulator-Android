@@ -67,3 +67,17 @@ This confirms the atlas dimensions expected by `tools/build_sono_sprite_frames.g
 6. Test all four directions and confirm the procedural fallback is hidden only when a matching animation exists.
 
 Do not treat the steps as completed until the resource is generated and the scene has been tested in Godot on Android.
+
+## Expanded animation and outfit concept review
+A broader visual concept sheet has been generated for planning the remaining character states. It illustrates four outfits (work, singlet, shirtless, sleep), four directions, idle and walk-cycle ideas, showering, rubber tapping, sitting, eating, sleeping/waking, interaction, outfit changing, and facial expressions.
+
+This concept sheet is for visual planning only. It contains panel backgrounds, labels, decorative graphics, and a gameplay mockup; it is not a directly importable sprite atlas. The listed 64x64 frame specification in the concept image is not accepted as a verified asset specification. The production pipeline must use measured cell dimensions from clean source art and export isolated transparent PNG frames.
+
+## Next production batch
+Prioritize the work outfit:
+- Four directional idle animations, 2 distinct frames each.
+- Four directional walk animations, 4 distinct frames each.
+- Four-direction consistency and a shared feet baseline.
+- No labels, checkerboard matte, panel borders, shadows outside the sprite, or mockup pixels in the exported PNGs.
+
+Only after the work outfit is clean and tested should the other three outfit sets be produced. Activity animations (shower, rubber tapping, eating, sleeping) should be separate animation sets, not mixed into the directional locomotion atlas.
