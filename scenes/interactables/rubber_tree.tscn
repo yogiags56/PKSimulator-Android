@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://scripts/systems/rubber_tree.gd" id="1_tree"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_tree"]
-radius = 34.0
+radius = 72.0
 
 [sub_resource type="RectangleShape2D" id="TrunkBlocker"]
 size = Vector2(24, 22)
