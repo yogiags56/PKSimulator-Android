@@ -127,24 +127,36 @@ func _draw() -> void:
         draw_rect(Rect2(-14, -4, 28, 14), SKIN_LIGHT)
         draw_rect(Rect2(-12, 10, 24, 4), SKIN)
 
-    # Head, hair and full beard. Home and sleep states never draw a cap.
+    # Direction-aware head rendering. Back view hides the face; side views
+    # shift facial details toward the direction Sono is facing.
+    var facing_back := facing.y < -0.4
+    var facing_side := absf(facing.x) > absf(facing.y)
+    var side_sign := 1.0 if facing.x >= 0.0 else -1.0
     draw_rect(Rect2(-9, -24, 18, 17), SKIN)
-    draw_rect(Rect2(-10, -27, 20, 6), HAIR)
+    if facing_back:
+        draw_rect(Rect2(-11, -26, 22, 13), HAIR)
+        draw_rect(Rect2(-9, -17, 18, 8), BEARD)
+    elif facing_side:
+        draw_rect(Rect2(-10, -27, 20, 8), HAIR)
+        draw_rect(Rect2(-7, -20, 14, 12), BEARD)
+        draw_rect(Rect2(side_sign * 6.0 - 1.0, -19, 3, 3), SKIN_LIGHT)
+        draw_rect(Rect2(side_sign * 3.0 - 1.0, -19, 2, 2), Color("#201a17"))
+    else:
+        draw_rect(Rect2(-10, -27, 20, 6), HAIR)
+        draw_rect(Rect2(-8, -19, 16, 11), BEARD)
+        draw_rect(Rect2(-6, -12, 12, 5), BEARD)
+        draw_rect(Rect2(-5, -19, 2, 2), Color("#201a17"))
+        draw_rect(Rect2(3, -19, 2, 2), Color("#201a17"))
+
     if outfit == Outfit.WORK:
-        # Jungle/boonie hat: broad brim, rounded crown, and a darker hat band.
+        # Broad jungle-hat brim remains visible from front, side, and back.
         draw_rect(Rect2(-15, -29, 30, 4), Color("#6f542f"))
         draw_rect(Rect2(-11, -34, 22, 8), CAP)
         draw_rect(Rect2(-10, -29, 20, 2), Color("#a9854b"))
-        draw_rect(Rect2(-8, -26, 16, 2), Color("#594326"))
-    draw_rect(Rect2(-8, -19, 16, 11), BEARD)
-    draw_rect(Rect2(-6, -12, 12, 5), BEARD)
-
-    if facing.y >= -0.4:
-        draw_rect(Rect2(-5, -19, 2, 2), Color("#201a17"))
-        draw_rect(Rect2(3, -19, 2, 2), Color("#201a17"))
-    if facing.y < -0.4:
-        draw_rect(Rect2(-7, -21, 14, 8), HAIR)
-
+        if facing_back:
+            draw_rect(Rect2(-8, -27, 16, 2), Color("#594326"))
+        else:
+            draw_rect(Rect2(-8, -26, 16, 2), Color("#594326"))
 
 func _load_work_sprite_frames_if_available() -> void:
     if _animated_sprite == null or _animated_sprite.sprite_frames != null:
