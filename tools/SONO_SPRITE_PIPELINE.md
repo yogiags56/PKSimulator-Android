@@ -1,0 +1,54 @@
+# Sono Sprite Pipeline
+
+This guide documents the current, deliberately conservative workflow for the Sono work-outfit atlas.
+
+## Required input
+
+Place the atlas at:
+
+`res://assets/sprites/sono/sono_work_atlas_v1.png`
+
+Current importer contract:
+- PNG texture, 512x256 pixels.
+- 4 columns x 2 rows.
+- Each cell is 128x128 pixels.
+- Row 1: idle down, left, up, right.
+- Row 2: walk down, left, up, right.
+- Transparent background is strongly recommended.
+
+Do not substitute the expanded presentation/concept sheet. It contains labels, panel graphics, and unrelated action illustrations and is not compatible with this importer.
+
+## Run in Godot
+
+1. Create the folders `assets/sprites/sono` if they do not exist.
+2. Copy the clean atlas PNG to the exact path above.
+3. Open the project in Godot 4.
+4. Open `tools/inspect_sono_atlas.gd` in the Script Editor and run it.
+5. Resolve any empty-cell or cell-edge warnings before proceeding.
+6. Open `tools/build_sono_sprite_frames.gd` and run it.
+7. Confirm that `assets/sprites/sono/sono_work_frames.tres` is generated.
+8. Open the Sono scene and confirm the importer assigned the resource to `AnimatedSprite2D`. Save the scene if the editor marks it modified.
+9. Run `tools/validate_sono_sprite_frames.gd`.
+10. Run the game and test movement in all four directions.
+
+## Current limitations
+
+- The atlas currently contains one pose per direction for both idle and walk. The walk animation is therefore a directional placeholder, not a real multi-frame cycle.
+- The three EditorScripts have not yet been executed in Godot in this workflow.
+- The PNG atlas is not currently committed to the repository. The user must place it at the required path before running the pipeline.
+- The AnimatedSprite2D scene node exists, but SpriteFrames is not yet assigned in the committed scene.
+- Android runtime validation remains pending.
+
+## Acceptance criteria
+
+Do not mark sprite integration complete until:
+- The actual PNG exists at the required project path.
+- Inspector reports the expected 512x256 layout and no clipping/empty-cell issues.
+- SpriteFrames resource is generated and validator passes.
+- The AnimatedSprite2D displays correctly in the running scene.
+- All four facing directions work and the old procedural drawing does not overlap.
+- Android test confirms no unexpected scaling, filtering, or rendering issue.
+
+## Next asset task
+
+Create a clean, genuine multi-frame walk cycle for each direction with consistent character scale and feet baseline. Add additional frames to the atlas and update the importer only after the exact new grid is measured and documented.
