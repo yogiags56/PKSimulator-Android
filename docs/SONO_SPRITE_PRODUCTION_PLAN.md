@@ -86,3 +86,8 @@ Only after the work outfit is clean and tested should the other three outfit set
 A new expanded concept image explores a fuller work-outfit animation set. It is explicitly classified as a visual reference, not an importable atlas: it contains labels, panels, checkerboard presentation, and multiple unrelated action groups. Do not slice it automatically or claim its stated frame count/64px cell size as verified.
 
 The existing importer remains tied to the measured 512x256, 4x2 atlas v1 and 128x128 cells. A production walk cycle requires separate, clean source frames with consistent foot anchors. The expanded concept does not replace that source.
+
+## Scene integration scaffold added
+`scenes/characters/sono.tscn` now contains a child `AnimatedSprite2D` node named exactly `AnimatedSprite2D`. It is initially hidden and has no SpriteFrames resource assigned, so the existing procedural player remains the visible fallback. The controller was adjusted so a hidden sprite node can become active after a valid SpriteFrames resource is assigned; previously the visibility check could prevent activation.
+
+This is only a scene slot, not completed sprite integration. The scene still has no PNG or SpriteFrames resource. The importer still expects the separate 512x256 / 128x128 atlas v1, and that PNG has not been committed. Do not use the expanded 104-frame concept sheet as an atlas.
