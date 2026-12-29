@@ -30,7 +30,7 @@ func _refresh_bath_status() -> void:
     if bath_label == null:
         return
     var player := get_tree().get_first_node_in_group("player")
-    if player == null or not "has_bathed" in player:
+    if player == null or not player.has_method("take_shower"):
         bath_label.text = "Mandi: —"
         return
     bath_label.text = "Mandi: sudah" if player.has_bathed else "Mandi: belum"
