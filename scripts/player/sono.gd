@@ -14,6 +14,8 @@ var _walk_clock: float = 0.0
 var has_bathed: bool = false
 var _animated_sprite: AnimatedSprite2D
 
+const WORK_SPRITE_FRAMES_PATH := "res://assets/sprites/sono/sono_work_frames_v2.tres"
+
 const SKIN := Color("#d99a70")
 const SKIN_LIGHT := Color("#e9ad83")
 const BEARD := Color("#33251f")
@@ -31,6 +33,7 @@ func _ready() -> void:
     motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
     set_outfit(starting_outfit)
     _animated_sprite = get_node_or_null("AnimatedSprite2D") as AnimatedSprite2D
+    _load_work_sprite_frames_if_available()
     _update_sprite_animation()
 
 func _physics_process(delta: float) -> void:
@@ -113,6 +116,21 @@ func _draw() -> void:
     if facing.y < -0.4:
         draw_rect(Rect2(-7, -21, 14, 8), HAIR)
 
+
+func _load_work_sprite_frames_if_available() -> void:
+    if _animated_sprite == null or _animated_sprite.sprite_frames != null:
+        return
+    if not ResourceLoader.exists(WORK_SPRITE_FRAMES_PATH):
+        return
+
+    var loaded_frames := load(WORK_SPRITE_FRAMES_PATH) as SpriteFrames
+    if loaded_frames == null:
+        push_warning("Sono work SpriteFrames resource exists but could not be loaded.")
+        return
+
+    _animated_sprite.sprite_frames = loaded_frames
+    _animated_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+    _animated_sprite.visible = true
 
 func _has_configured_sprite() -> bool:
     return _animated_sprite != null and _animated_sprite.sprite_frames != null
