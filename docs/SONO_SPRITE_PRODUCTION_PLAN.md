@@ -97,3 +97,9 @@ The EditorScript now inspects the loaded image data and warns if the atlas has n
 
 ## Current integration gate
 The AnimatedSprite2D node exists in the Sono scene, but no SpriteFrames resource is assigned because the matching atlas PNG is not yet present in the repository. The atlas v1 file currently available in the conversation workspace is 512x256 RGBA, but its transparency and cell artwork still require visual QA; its presence in the workspace is not the same as being committed to GitHub. Do not report in-game sprite integration as complete until the PNG and generated resource are in the repository and the Godot scene has been opened and tested.
+
+## SpriteFrames validation tool
+Added `tools/validate_sono_sprite_frames.gd`. Run it after the importer to check that the generated resource exists, is a SpriteFrames resource, and contains all eight required directional animation names with at least one frame each. This is a structural check only; it does not prove visual quality, smooth animation, or Android runtime correctness.
+
+## Atlas v1 alpha inspection
+The available atlas file is 512x256 RGBA and contains transparent pixels around the character art. The actual file is still in the conversation workspace and has not been committed to the repository. It therefore cannot yet be loaded by the importer from the project path. No in-game result is claimed.
