@@ -4,10 +4,10 @@ extends Node
 
 var _active_interior: Node2D
 var _exterior_world: Node2D
-var _player: Node2D
+var _player: CharacterBody2D
 var _return_position := Vector2.ZERO
 
-func enter_interior(interior_scene_path: String, exterior_world: Node2D, player: Node2D, interior_spawn: Vector2) -> bool:
+func enter_interior(interior_scene_path: String, exterior_world: Node2D, player: CharacterBody2D, interior_spawn: Vector2) -> bool:
     if _active_interior != null or not is_instance_valid(exterior_world) or not is_instance_valid(player):
         return false
     if not ResourceLoader.exists(interior_scene_path):
