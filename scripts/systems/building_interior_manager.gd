@@ -27,6 +27,7 @@ func enter_interior(interior_scene_path: String, exterior_world: Node2D, player:
     _return_position = player.global_position
     exterior_world.visible = false
     exterior_world.process_mode = Node.PROCESS_MODE_DISABLED
+    interior.z_index = -1
     get_tree().current_scene.add_child(interior)
     _active_interior = interior
     player.global_position = interior_spawn
