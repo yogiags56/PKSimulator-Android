@@ -174,7 +174,7 @@ func _spawn_home_exterior_and_entrance() -> void:
     # Exterior building shell; household activities are intentionally not spawned outside.
     var door := Area2D.new()
     door.set_script(BUILDING_ENTRANCE_SCRIPT)
-    door.position = Vector2(800, 790)
+    door.position = Vector2(800, 890)
     door.interior_scene_path = "res://scenes/interiors/sono_house_interior.tscn"
     door.interior_spawn = Vector2(480, 390)
     var collision := CollisionShape2D.new()
