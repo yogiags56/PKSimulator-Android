@@ -6,6 +6,7 @@ const SHOWER_PANEL_SCRIPT := preload("res://scripts/ui/shower_activity_panel.gd"
 const WARDROBE_PANEL_SCRIPT := preload("res://scripts/ui/home_wardrobe_panel.gd")
 const BED_SCRIPT := preload("res://scripts/world/interior_bed.gd")
 const EXIT_SCRIPT := preload("res://scripts/world/interior_exit_door.gd")
+const PET_CAT_SCENE := preload("res://scenes/interactables/pet_cat.tscn")
 
 func _ready() -> void:
     _spawn_room_walls()
@@ -13,6 +14,7 @@ func _ready() -> void:
     _spawn_shower()
     _spawn_wardrobe()
     _spawn_bed()
+    _spawn_pet_cat()
     _spawn_activity_panels()
     queue_redraw()
 
@@ -104,3 +106,15 @@ func _on_wardrobe_interacted() -> void:
     var panel := get_tree().get_first_node_in_group("home_wardrobe_ui")
     if player != null and panel != null and player.global_position.distance_to(Vector2(755, 240)) <= 110.0:
         panel.open_for_player(player)
+
+func _spawn_pet_cat() -> void:
+    var cat: Area2D = PET_CAT_SCENE.instantiate()
+    cat.position = Vector2(480, 245)
+    cat.wander_bounds = Rect2(350, 170, 260, 170)
+    cat.interacted.connect(_on_pet_cat_interacted)
+    add_child(cat)
+
+func _on_pet_cat_interacted(_cat: Node) -> void:
+    var panel := get_tree().get_first_node_in_group("pet_cat_ui")
+    if panel != null:
+        panel.open_pet_menu()
