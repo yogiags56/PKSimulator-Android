@@ -1,0 +1,47 @@
+extends Node
+
+## Keeps the player and global systems alive while swapping the visible world layer.
+
+var _active_interior: Node2D
+var _exterior_world: Node2D
+var _player: Node2D
+var _return_position := Vector2.ZERO
+
+func enter_interior(interior_scene_path: String, exterior_world: Node2D, player: Node2D, interior_spawn: Vector2) -> bool:
+    if _active_interior != null or not is_instance_valid(exterior_world) or not is_instance_valid(player):
+        return false
+    if not ResourceLoader.exists(interior_scene_path):
+        push_error("Interior scene not found: " + interior_scene_path)
+        return false
+    var packed := load(interior_scene_path) as PackedScene
+    if packed == null:
+        push_error("Interior scene could not be loaded: " + interior_scene_path)
+        return false
+    var interior := packed.instantiate() as Node2D
+    if interior == null:
+        push_error("Interior root must be Node2D: " + interior_scene_path)
+        return false
+
+    _exterior_world = exterior_world
+    _player = player
+    _return_position = player.global_position
+    exterior_world.visible = false
+    get_tree().current_scene.add_child(interior)
+    _active_interior = interior
+    player.global_position = interior_spawn
+    return true
+
+func exit_interior(exterior_door_position: Vector2 = Vector2.ZERO) -> bool:
+    if _active_interior == null or not is_instance_valid(_player) or not is_instance_valid(_exterior_world):
+        return false
+    _active_interior.queue_free()
+    _active_interior = null
+    _exterior_world.visible = true
+    _player.global_position = _return_position if exterior_door_position == Vector2.ZERO else exterior_door_position
+    _player.velocity = Vector2.ZERO
+    _player = null
+    _exterior_world = null
+    return true
+
+func is_inside_building() -> bool:
+    return _active_interior != null
