@@ -30,6 +30,7 @@ func enter_interior(interior_scene_path: String, exterior_world: Node2D, player:
     get_tree().current_scene.add_child(interior)
     _active_interior = interior
     player.global_position = interior_spawn
+    player.velocity = Vector2.ZERO
     return true
 
 func exit_interior(exterior_door_position: Vector2 = Vector2.ZERO) -> bool:
@@ -41,6 +42,9 @@ func exit_interior(exterior_door_position: Vector2 = Vector2.ZERO) -> bool:
     _exterior_world.process_mode = Node.PROCESS_MODE_INHERIT
     _player.global_position = _return_position if exterior_door_position == Vector2.ZERO else exterior_door_position
     _player.velocity = Vector2.ZERO
+    var entrance_controls := get_tree().get_first_node_in_group("building_entrance_controls") as CanvasLayer
+    if entrance_controls != null:
+        entrance_controls.visible = true
     _player = null
     _exterior_world = null
     return true
