@@ -168,10 +168,6 @@ func _on_shopkeeper_interacted() -> void:
 
 func _spawn_home_exterior_and_entrance() -> void:
     # Exterior building shell; household activities are intentionally not spawned outside.
-    var shell := Node2D.new()
-    shell.position = Vector2(800, 850)
-    shell.draw.connect(func(): pass)
-    add_child(shell)
     var door := Area2D.new()
     door.set_script(BUILDING_ENTRANCE_SCRIPT)
     door.position = Vector2(800, 790)
