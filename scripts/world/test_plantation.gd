@@ -175,7 +175,7 @@ func _spawn_home_exterior_and_entrance() -> void:
     door.set_script(BUILDING_ENTRANCE_SCRIPT)
     door.position = Vector2(800, 890)
     door.interior_scene_path = "res://scenes/interiors/sono_house_interior.tscn"
-    door.interior_spawn = Vector2(480, 390)
+    door.interior_spawn = Vector2(480, 270)
     var collision := CollisionShape2D.new()
     var shape := CircleShape2D.new()
     shape.radius = 92.0
