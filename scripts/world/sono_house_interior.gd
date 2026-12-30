@@ -166,15 +166,15 @@ func _spawn_exit() -> void:
     add_child(door)
 
 func _spawn_shower() -> void:
-    var shower: Area2D = SHOWER_SCENE.instantiate()
+    var shower = SHOWER_SCENE.instantiate()
     shower.position = SHOWER_POS
-    shower.shower_interacted.connect(_on_shower_interacted)
+    shower.connect("shower_interacted", Callable(self, "_on_shower_interacted"))
     add_child(shower)
 
 func _spawn_wardrobe() -> void:
-    var wardrobe: Area2D = WARDROBE_SCENE.instantiate()
+    var wardrobe = WARDROBE_SCENE.instantiate()
     wardrobe.position = WARDROBE_POS
-    wardrobe.wardrobe_interacted.connect(_on_wardrobe_interacted)
+    wardrobe.connect("wardrobe_interacted", Callable(self, "_on_wardrobe_interacted"))
     add_child(wardrobe)
 
 func _spawn_bed() -> void:
@@ -212,10 +212,10 @@ func _on_wardrobe_interacted() -> void:
         panel.open_for_player(player)
 
 func _spawn_pet_cat() -> void:
-    var cat: Area2D = PET_CAT_SCENE.instantiate()
+    var cat = PET_CAT_SCENE.instantiate()
     cat.position = CAT_POS
-    cat.wander_bounds = Rect2(625, 350, 245, 95)
-    cat.interacted.connect(_on_pet_cat_interacted)
+    cat.set("wander_bounds", Rect2(625, 350, 245, 95))
+    cat.connect("interacted", Callable(self, "_on_pet_cat_interacted"))
     add_child(cat)
 
 func _on_pet_cat_interacted(_cat: Node) -> void:
