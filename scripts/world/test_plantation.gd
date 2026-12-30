@@ -12,11 +12,6 @@ const LEAF_LIGHT := Color("#397d42")
 const RUBBER_TREE_SCENE := preload("res://scenes/interactables/rubber_tree.tscn")
 const RUBBER_BUYER_SCENE := preload("res://scenes/interactables/rubber_buyer.tscn")
 const FARM_SHOPKEEPER_SCENE := preload("res://scenes/interactables/farm_shopkeeper.tscn")
-const SONO_HOME_SCENE := preload("res://scenes/world/sono_home.tscn")
-const HOME_SHOWER_SCENE := preload("res://scenes/world/home_shower.tscn")
-const HOME_WARDROBE_SCENE := preload("res://scenes/world/home_wardrobe.tscn")
-const WARDROBE_PANEL_SCRIPT := preload("res://scripts/ui/home_wardrobe_panel.gd")
-const SHOWER_ACTIVITY_PANEL_SCRIPT := preload("res://scripts/ui/shower_activity_panel.gd")
 const PET_CAT_SCENE := preload("res://scenes/interactables/pet_cat.tscn")
 const VILLAGE_NPC_SCENE := preload("res://scenes/interactables/village_npc.tscn")
 const VILLAGE_WARUNG_SCENE := preload("res://scenes/interactables/village_warung.tscn")
@@ -188,68 +183,6 @@ func _spawn_home_exterior_and_entrance() -> void:
     collision.shape = shape
     door.add_child(collision)
     add_child(door)
-
-func _spawn_home() -> void:
-    var home: Area2D = SONO_HOME_SCENE.instantiate()
-    home.position = Vector2(800, 850)
-    home.bed_interacted.connect(_on_bed_interacted)
-    add_child(home)
-
-func _on_bed_interacted() -> void:
-    var player := get_tree().get_first_node_in_group("player")
-    if player == null or not player.has_method("set_outfit"):
-        return
-    if player.global_position.distance_to(Vector2(800, 850)) > 150.0:
-        return
-    if player.get_outfit() == 0:
-        var panel := get_tree().get_first_node_in_group("home_wardrobe_ui")
-        if panel != null:
-            panel.open_for_player(player)
-        return
-    var previous_outfit: int = player.get_outfit()
-    player.set_outfit(3)
-    await get_tree().create_timer(1.0).timeout
-    LifeManager.rest_at_home()
-    if is_instance_valid(player):
-        player.set_outfit(previous_outfit)
-
-func _spawn_home_shower() -> void:
-    var shower: Area2D = HOME_SHOWER_SCENE.instantiate()
-    shower.position = Vector2(730, 820)
-    shower.shower_interacted.connect(_on_shower_interacted)
-    add_child(shower)
-
-func _on_shower_interacted() -> void:
-    var player := get_tree().get_first_node_in_group("player")
-    if player == null or player.global_position.distance_to(Vector2(730, 820)) > 100.0:
-        return
-    var panel := get_tree().get_first_node_in_group("shower_activity_ui")
-    if panel != null:
-        panel.open_for_player(player)
-
-func _spawn_shower_activity_panel() -> void:
-    var panel := SHOWER_ACTIVITY_PANEL_SCRIPT.new()
-    panel.add_to_group("shower_activity_ui")
-    add_child(panel)
-
-func _spawn_home_wardrobe() -> void:
-    var wardrobe: Area2D = HOME_WARDROBE_SCENE.instantiate()
-    wardrobe.position = Vector2(870, 820)
-    wardrobe.wardrobe_interacted.connect(_on_wardrobe_interacted)
-    add_child(wardrobe)
-
-func _on_wardrobe_interacted() -> void:
-    var player := get_tree().get_first_node_in_group("player")
-    if player == null or player.global_position.distance_to(Vector2(870, 820)) > 100.0:
-        return
-    var panel := get_tree().get_first_node_in_group("home_wardrobe_ui")
-    if panel != null:
-        panel.open_for_player(player)
-
-func _spawn_wardrobe_panel() -> void:
-    var panel := WARDROBE_PANEL_SCRIPT.new()
-    panel.add_to_group("home_wardrobe_ui")
-    add_child(panel)
 
 func _spawn_pet_cat() -> void:
     var cat: Area2D = PET_CAT_SCENE.instantiate()
