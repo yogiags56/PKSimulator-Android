@@ -23,7 +23,6 @@ func _ready() -> void:
     _spawn_buyer()
     _spawn_shopkeeper()
     _spawn_home_exterior_and_entrance()
-    _spawn_pet_cat()
     _spawn_village_npc()
     _spawn_village_warung()
     queue_redraw()
