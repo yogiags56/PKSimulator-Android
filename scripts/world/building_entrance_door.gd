@@ -7,6 +7,7 @@ extends Area2D
 var _player: CharacterBody2D
 var _enter_button: Button
 var _hint: Label
+var _control_layer: CanvasLayer
 var _near_door := false
 
 func _ready() -> void:
@@ -20,7 +21,9 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
     if not is_instance_valid(_player):
         _player = get_tree().get_first_node_in_group("player") as CharacterBody2D
-    _near_door = is_instance_valid(_player) and _player.global_position.distance_to(global_position) <= interaction_distance
+    _near_door = not BuildingInteriorManager.is_inside_building() and is_instance_valid(_player) and _player.global_position.distance_to(global_position) <= interaction_distance
+    if _control_layer != null:
+        _control_layer.visible = not BuildingInteriorManager.is_inside_building()
     if _enter_button != null:
         _enter_button.visible = _near_door
     if _hint != null:
@@ -33,9 +36,10 @@ func _draw() -> void:
     draw_string(ThemeDB.fallback_font, Vector2(-45, -38), "PINTU", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("#fff0c9"))
 
 func _build_touch_controls() -> void:
-    var layer := CanvasLayer.new()
-    layer.layer = 35
-    add_child(layer)
+    _control_layer = CanvasLayer.new()
+    _control_layer.layer = 35
+    _control_layer.add_to_group("building_entrance_controls")
+    add_child(_control_layer)
     _hint = Label.new()
     _hint.text = "Dekati pintu, lalu tekan MASUK"
     _hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -43,8 +47,7 @@ func _build_touch_controls() -> void:
     _hint.position = Vector2(-180, -120)
     _hint.custom_minimum_size = Vector2(360, 32)
     _hint.visible = false
-    layer.add_child(_hint)
-
+    _control_layer.add_child(_hint)
     _enter_button = Button.new()
     _enter_button.text = "MASUK RUMAH"
     _enter_button.focus_mode = Control.FOCUS_NONE
@@ -53,7 +56,7 @@ func _build_touch_controls() -> void:
     _enter_button.position = Vector2(-95, -78)
     _enter_button.visible = false
     _enter_button.pressed.connect(_try_enter)
-    layer.add_child(_enter_button)
+    _control_layer.add_child(_enter_button)
 
 func _input(event: InputEvent) -> void:
     if not _near_door:
@@ -61,27 +64,6 @@ func _input(event: InputEvent) -> void:
     if event.is_action_pressed("ui_accept"):
         _try_enter()
         get_viewport().set_input_as_handled()
-        return
-    var screen_position := Vector2.ZERO
-    var is_tap := false
-    if event is InputEventScreenTouch and event.pressed:
-        screen_position = event.position
-        is_tap = true
-    elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-        screen_position = event.position
-        is_tap = true
-    if not is_tap:
-        return
-    var local_position := get_global_transform_with_canvas().affine_inverse() * screen_position
-    if local_position.length() <= 76.0:
-        _try_enter()
-        get_viewport().set_input_as_handled()
-
-func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
-    if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-        _try_enter()
-    elif event is InputEventScreenTouch and event.pressed:
-        _try_enter()
 
 func _try_enter() -> void:
     if not is_instance_valid(_player):
@@ -92,6 +74,9 @@ func _try_enter() -> void:
         return
     if _player.global_position.distance_to(global_position) > interaction_distance:
         return
-    var entered := BuildingInteriorManager.enter_interior(interior_scene_path, world, _player, interior_spawn)
-    if not entered:
+    if BuildingInteriorManager.enter_interior(interior_scene_path, world, _player, interior_spawn):
+        _control_layer.visible = false
+        _enter_button.visible = false
+        _hint.visible = false
+    else:
         push_warning("Pintu rumah gagal membuka interior: " + interior_scene_path)
