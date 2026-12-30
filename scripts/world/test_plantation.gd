@@ -99,6 +99,15 @@ func _draw_ground_details() -> void:
         if index % 7 == 0:
             draw_rect(Rect2(px + 7.0, py + 1.0, 3.0, 3.0), Color("#e7c77a"))
 
+    # Sono's house exterior: a distinct building shell with a front entrance.
+    draw_rect(Rect2(700, 790, 200, 135), Color("#805438"))
+    draw_rect(Rect2(680, 770, 240, 38), Color("#493124"))
+    draw_rect(Rect2(712, 800, 176, 112), Color("#b88758"))
+    draw_rect(Rect2(772, 850, 56, 75), Color("#4b3023"))
+    draw_rect(Rect2(780, 857, 40, 68), Color("#9a6844"))
+    draw_circle(Vector2(812, 892), 3.0, Color("#f0d18a"))
+    draw_string(ThemeDB.fallback_font, Vector2(755, 755), "RUMAH SONO", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("#fff0c9"))
+
     # A small wooden shed remains as a temporary structure until production art lands.
     draw_rect(Rect2(735, 485, 130, 90), Color("#704a2d"))
     draw_rect(Rect2(720, 470, 160, 24), Color("#4c3223"))
