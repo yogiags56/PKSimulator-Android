@@ -20,17 +20,14 @@ const SHOWER_ACTIVITY_PANEL_SCRIPT := preload("res://scripts/ui/shower_activity_
 const PET_CAT_SCENE := preload("res://scenes/interactables/pet_cat.tscn")
 const VILLAGE_NPC_SCENE := preload("res://scenes/interactables/village_npc.tscn")
 const VILLAGE_WARUNG_SCENE := preload("res://scenes/interactables/village_warung.tscn")
+const BUILDING_ENTRANCE_SCRIPT := preload("res://scripts/world/building_entrance_door.gd")
 
 func _ready() -> void:
     _create_world_bounds()
     _spawn_rubber_trees()
     _spawn_buyer()
     _spawn_shopkeeper()
-    _spawn_home()
-    _spawn_home_shower()
-    _spawn_home_wardrobe()
-    _spawn_wardrobe_panel()
-    _spawn_shower_activity_panel()
+    _spawn_home_exterior_and_entrance()
     _spawn_pet_cat()
     _spawn_village_npc()
     _spawn_village_warung()
@@ -168,6 +165,24 @@ func _on_shopkeeper_interacted() -> void:
     var panel := get_tree().get_first_node_in_group("farm_shop_ui")
     if panel != null:
         panel.open_shop()
+
+func _spawn_home_exterior_and_entrance() -> void:
+    # Exterior building shell; household activities are intentionally not spawned outside.
+    var shell := Node2D.new()
+    shell.position = Vector2(800, 850)
+    shell.draw.connect(func(): pass)
+    add_child(shell)
+    var door := Area2D.new()
+    door.set_script(BUILDING_ENTRANCE_SCRIPT)
+    door.position = Vector2(800, 790)
+    door.interior_scene_path = "res://scenes/interiors/sono_house_interior.tscn"
+    door.interior_spawn = Vector2(480, 390)
+    var collision := CollisionShape2D.new()
+    var shape := CircleShape2D.new()
+    shape.radius = 92.0
+    collision.shape = shape
+    door.add_child(collision)
+    add_child(door)
 
 func _spawn_home() -> void:
     var home: Area2D = SONO_HOME_SCENE.instantiate()
