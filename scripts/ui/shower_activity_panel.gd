@@ -122,6 +122,8 @@ func _show_step(index: int) -> void:
 
 func _on_action_pressed() -> void:
     if _completed:
+        if is_instance_valid(_player) and _player.has_method("set_activity_locked"):
+            _player.set_activity_locked(false)
         hide()
         return
     var next_index := int(_progress.value) + 1
@@ -135,6 +137,8 @@ func _on_action_pressed() -> void:
 func _cancel() -> void:
     if is_instance_valid(_player) and _player.has_method("set_activity_locked"):
         _player.set_activity_locked(false)
+    if _shower_sprite != null:
+        _shower_sprite.stop()
     hide()
 
 func _notification(what: int) -> void:
